@@ -1,6 +1,8 @@
 /**
  * A mock curing machine.
- * Yields mock curing packets for the digital twin.
+ * Yields mock telemetry for the digital twin.
+ *
+ * PLC tags are received via OPC UA (Kepware), processed, and published over MQTT.
  */
 export type CuringTelemetry = {
   machineId: string

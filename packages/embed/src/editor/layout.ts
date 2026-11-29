@@ -1,30 +1,14 @@
 import type { LayoutItem } from './items'
 import { getEquipment, ROOM } from './items'
 
-/** Small starting layout that demonstrates the three catalog types. */
+/** Initial layout containing the tyre curing machine. */
 export const initialLayout: LayoutItem[] = [
   {
-    id: 'drive-1',
-    item: getEquipment('drive'),
-    label: 'drive 1',
-    x: -5,
-    z: -1.5,
-    rotation: 0,
-  },
-  {
-    id: 'cabinet-1',
-    item: getEquipment('cabinet'),
-    label: 'cabinet 1',
+    id: 'curing-1',
+    item: getEquipment('tyreCuring'),
+    label: 'curing machine 1',
     x: 0,
-    z: -3,
-    rotation: 0,
-  },
-  {
-    id: 'panel-1',
-    item: getEquipment('panel'),
-    label: 'panel 1',
-    x: 5,
-    z: 1.5,
+    z: 0,
     rotation: 0,
   },
 ]

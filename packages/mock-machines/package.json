@@ -16,7 +16,8 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "mqtt": "^5.16.1"
+    "mqtt": "^5.16.1",
+    "node-opcua": "^2.188.1"
   },
   "devDependencies": {
     "tsx": "catalog:"

@@ -555,6 +555,9 @@ importers:
       mqtt:
         specifier: ^5.16.1
         version: 5.16.1(supports-color@10.2.2)
+      node-opcua:
+        specifier: ^2.188.1
+        version: 2.188.1(proper-lockfile@4.1.2)
     devDependencies:
       tsx:
         specifier: 'catalog:'
@@ -4841,6 +4844,13 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@peculiar/asn1-asym-key@2.11.1':
+    resolution:
+      {
+        integrity: sha512-YtXR0FbDtjHuNGvWXD4HFE7th5xYwG67O+ApDH/FZsjj5MOrWHzDvqwZ1vm6uFUJtMAkUDcF6VMPGOJ5gnLyUA==,
+      }
+    engines: { node: '>=14' }
+
   '@peculiar/asn1-cms@2.11.0':
     resolution:
       {
@@ -4876,6 +4886,13 @@ packages:
       }
     engines: { node: '>=14' }
 
+  '@peculiar/asn1-pkcs8@2.11.1':
+    resolution:
+      {
+        integrity: sha512-HqsSrnpQghRp9SM9QSmR6fa4z/BNktnKq7928+oq4qF0VAnuHZ4cyePKvcxh9fP4taBCP/WHNItlVNsYaQm2qw==,
+      }
+    engines: { node: '>=14' }
+
   '@peculiar/asn1-pkcs9@2.11.0':
     resolution:
       {
@@ -4897,10 +4914,24 @@ packages:
       }
     engines: { node: '>=14' }
 
+  '@peculiar/asn1-schema@2.11.1':
+    resolution:
+      {
+        integrity: sha512-jaU9OaCcbZUdyXx9hMETZB9xoNmxTGjOGFqd3cOwKFkpKnyKd9WxF3uqj4PvX4cyOMP9bSdHg5YyML2qtx/d/g==,
+      }
+    engines: { node: '>=14' }
+
   '@peculiar/asn1-x509-attr@2.11.0':
     resolution:
       {
         integrity: sha512-Fgvnd9REmLxEj/4cbDP54dNUNUXkzUksXLqEHqs1mHBuSRjSTCUSPM/WQIZYSvrdG7ND9CX1AQtPoIBekhgQSA==,
+      }
+    engines: { node: '>=14' }
+
+  '@peculiar/asn1-x509-post-quantum@2.11.1':
+    resolution:
+      {
+        integrity: sha512-yD/pxCQ97nzwF7MGAW4kRd1WVLiMPhD39HxOnAr38DfGFwbpVhPnMbq+r6WX0XUrxn4w8ulsTdUafwVl46igLA==,
       }
     engines: { node: '>=14' }
 
@@ -4911,16 +4942,44 @@ packages:
       }
     engines: { node: '>=14' }
 
+  '@peculiar/asn1-x509@2.11.1':
+    resolution:
+      {
+        integrity: sha512-SXU4/X6B3FquqQAN6ARI0bFDUV7+L1WlvPEPMKzEMkstd2D7UyM0r93fv241+OjdhqAKYGx5MvV3gzZMAp0APA==,
+      }
+    engines: { node: '>=14' }
+
+  '@peculiar/json-schema@1.1.12':
+    resolution:
+      {
+        integrity: sha512-coUfuoMeIB7B8/NMekxaDzLhaYmp0HZNPEjYRm9goRou8UZIC3z21s0sL9AWoCw4EG876QyO3kYrc61WNF9B/w==,
+      }
+    engines: { node: '>=8.0.0' }
+
   '@peculiar/utils@2.0.3':
     resolution:
       {
         integrity: sha512-+oL3HPFRIZ1St2K50lWCXiioIgSoxzz7R1J3uF6neO2yl1sgmpgY6XXJH4BdpoDkMWznQTeYF6oWNDZLCdQ4eQ==,
       }
 
+  '@peculiar/webcrypto@1.7.2':
+    resolution:
+      {
+        integrity: sha512-ktTSACRJ5WdpfjHjFT2EWJQQPacGv1cPCDfEbdmpAHOxdFiYqPe4lfnXGA3D8Dg9/0kHPYSvyRlgujIOVlTdvQ==,
+      }
+    engines: { node: '>=14.18.0' }
+
   '@peculiar/x509@1.14.3':
     resolution:
       {
         integrity: sha512-C2Xj8FZ0uHWeCXXqX5B4/gVFQmtSkiuOolzAgutjTfseNOHT3pUjljDZsTSxXFGgio54bCzVFqmEOUrIVk8RDA==,
+      }
+    engines: { node: '>=20.0.0' }
+
+  '@peculiar/x509@2.2.0':
+    resolution:
+      {
+        integrity: sha512-adpW58ySPQMOUPv8pTKT3RIyCFqfUFt8X05ukPdtkQToXDVr8dMtxuenik1yx8tNFTbpApWsM/Hi5SzlIx48+Q==,
       }
     engines: { node: '>=20.0.0' }
 
@@ -5582,6 +5641,18 @@ packages:
         integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==,
       }
 
+  '@ster5/global-mutex@3.3.0':
+    resolution:
+      {
+        integrity: sha512-uiGJTiE0ZiQ6z9VMOHVT3RNrErCi3pZh1bGbfb27GAXCAsvCyLz61pLfBYq8uzsf6Y2qdybhoTwHy7UGtK6MYw==,
+      }
+    engines: { node: '>=20' }
+    peerDependencies:
+      proper-lockfile: '*'
+    peerDependenciesMeta:
+      proper-lockfile:
+        optional: true
+
   '@stitches/react@1.2.8':
     resolution:
       {
@@ -5764,6 +5835,12 @@ packages:
         integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==,
       }
 
+  '@types/dns-packet@5.6.5':
+    resolution:
+      {
+        integrity: sha512-qXOC7XLOEe43ehtWJCMnQXvgcIpv6rPmQ1jXT98Ad8A3TB1Ue50jsCbSSSyuazScEuZ/Q026vHbrOTVkmwA+7Q==,
+      }
+
   '@types/draco3d@1.4.10':
     resolution:
       {
@@ -5860,6 +5937,12 @@ packages:
         integrity: sha512-/pyBZWSLD2n0dcHE3hq8s8ZvcETHtEuF+3E7XVt0Ig2nvsVQXdghHVcEkIWjy9A0wKfTn97a/PSDYohKIlnP/w==,
       }
 
+  '@types/multicast-dns@7.2.4':
+    resolution:
+      {
+        integrity: sha512-ib5K4cIDR4Ro5SR3Sx/LROkMDa0BHz0OPaCBL/OSPDsAXEGZ3/KQeS6poBKYVN7BfjXDL9lWNwzyHVgt/wkyCw==,
+      }
+
   '@types/node@26.6.5':
     resolution:
       {
@@ -5948,6 +6031,12 @@ packages:
     resolution:
       {
         integrity: sha512-XISRgDJ2Tc5q4TRqvgJtzsRkFYNJzZrhTdtMoGVBttwzzQJkPnS3WWTFc7kuDRoPtPakl+T+OfdEUjYJj7Jbow==,
+      }
+
+  '@types/semver@7.8.0':
+    resolution:
+      {
+        integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==,
       }
 
   '@types/send@0.17.6':
@@ -7159,10 +7248,23 @@ packages:
         integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==,
       }
 
+  array-back@6.2.3:
+    resolution:
+      {
+        integrity: sha512-SGDvmg6QTYiTxCBkYVmThcoa67uLl35pyzRHdpCGBOcqFy6BtwnphoFPk7LhJshD+Yk1Kt35WGWeZPTgwR4Fhw==,
+      }
+    engines: { node: '>=12.17' }
+
   array-flatten@1.1.1:
     resolution:
       {
         integrity: sha512-PCVAQswWemu6UdxsDFFX/+gVeYqKAod3D3UVm91jHwynguOwAvYPhx8nNlM++NqRcK6CxxpUafjmhIdKiHibqg==,
+      }
+
+  array-flatten@2.1.2:
+    resolution:
+      {
+        integrity: sha512-hNfzcOV8W4NdualtqBFPyVO+54DSJuZGY9qT4pRroB6S9e3iiido2ISIC5h9R2sPJ8H3FHCIiEnsv1lPXO3KtQ==,
       }
 
   array-union@2.1.0:
@@ -7172,12 +7274,25 @@ packages:
       }
     engines: { node: '>=8' }
 
+  asn1@0.2.6:
+    resolution:
+      {
+        integrity: sha512-ix/FxPn0MDjeyJ7i/yoHGFt/EX6LyNbxSEhPPXODPL+KB0VPk86UYfL0lMdy+KCnv+fmvIzySwaK5COwqVbWTQ==,
+      }
+
   asn1js@3.1.0:
     resolution:
       {
         integrity: sha512-HWYi1THkOqguCiO+vwj09ZkQFD2kKEsejYHAYCtX0D80WVdoDnvRc9IukXX/jeb0T9NRWJnRtqwdbHltnFjwXA==,
       }
     engines: { node: '>=12.0.0' }
+
+  assert-plus@1.0.0:
+    resolution:
+      {
+        integrity: sha512-NfJ4UzBCcQGLDlQq7nHxH+tv3kyZ0hHQqF5BO6J7tNJeP5do1llPr8dZ8zHonfhAu0PHAdMkSo+8o0wxg9lZWw==,
+      }
+    engines: { node: '>=0.8' }
 
   assertion-error@2.0.1:
     resolution:
@@ -7275,6 +7390,13 @@ packages:
         integrity: sha512-Ixm8tFfoKKIPYdCCKYTsqv+Fd4IJ0DQqMyEimo+pxUOMUR9cVPlwTrFt9Avu+3cb6Zp3mAzl+t1MrG2fxxKsxw==,
       }
 
+  backoff@2.5.0:
+    resolution:
+      {
+        integrity: sha512-wC5ihrnUXmR2douXmXLCe5O3zg3GKIyvRi/hi58a/XyRxVI+3/yM0PYueQOZXPXQ9pxBislYkw+sF9b7C/RuMA==,
+      }
+    engines: { node: '>= 0.6' }
+
   balanced-match@4.0.4:
     resolution:
       {
@@ -7300,6 +7422,12 @@ packages:
     resolution:
       {
         integrity: sha512-x+VAiMRL6UPkx+kudNvxTl6hB2XNNCG2r+7wixVfIYwu/2HKRXimwQyaumLjMveWvT2Hkd/cAJw+QBMfJ/EKVw==,
+      }
+
+  bcrypt-pbkdf@1.0.2:
+    resolution:
+      {
+        integrity: sha512-qeFIXtP4MSoi6NLqO12WfqARWWuCKi2Rn/9hJLEmtB5yTNr9DqFWkJRCf2qShWzPeAMRnOgCrq0sg/KLv5ES9w==,
       }
 
   better-result@2.10.0:
@@ -7398,6 +7526,13 @@ packages:
         integrity: sha512-DdH81/zPLVS11EUgWq3tEu/xn+EzljlMYooDNdzWEnFha3R3NBMpMV1UqYIpjYHV/SgpFKMIX1Oh7o06SjM/oA==,
       }
     engines: { node: '>=18' }
+
+  byline@5.0.0:
+    resolution:
+      {
+        integrity: sha512-s6webAy+R4SR8XVuJWt2V2rGvhnrhxN+9S15GNuTK3wKPOXFF6RNc+8ug2XhH+2s4f+uudG4kUVYmYOQWL2g0Q==,
+      }
+    engines: { node: '>=0.10.0' }
 
   bytes@3.1.2:
     resolution:
@@ -7507,6 +7642,13 @@ packages:
       }
     engines: { node: '>=18' }
 
+  chalk-template@0.4.0:
+    resolution:
+      {
+        integrity: sha512-/ghrgmhfY8RaSdeo43hNXxpoHAtxdbskUHjPpfqUWGttFgycUhYPGx3YZBCnUCvOa7Doivn1IZec3DEGFoMgLg==,
+      }
+    engines: { node: '>=12' }
+
   chalk@4.1.2:
     resolution:
       {
@@ -7520,6 +7662,13 @@ packages:
         integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==,
       }
     engines: { node: ^12.17.0 || ^14.13 || >=16.0.0 }
+
+  chalk@6.0.1:
+    resolution:
+      {
+        integrity: sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA==,
+      }
+    engines: { node: '>=22' }
 
   change-case-all@2.1.0:
     resolution:
@@ -7545,6 +7694,13 @@ packages:
         integrity: sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==,
       }
     engines: { node: '>= 8.10.0' }
+
+  chokidar@4.0.3:
+    resolution:
+      {
+        integrity: sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA==,
+      }
+    engines: { node: '>= 14.16.0' }
 
   chokidar@5.0.0:
     resolution:
@@ -7693,6 +7849,25 @@ packages:
     peerDependenciesMeta:
       sharp:
         optional: true
+
+  command-line-args@6.0.2:
+    resolution:
+      {
+        integrity: sha512-AIjYVxrV9X752LmPDLbVYv8aMCuHPSLZJXEo2qo/xJfv+NYhaZ4sMSF01rM+gHPaMgvPM0l5D/F+Qx+i2WfSmQ==,
+      }
+    engines: { node: '>=12.20' }
+    peerDependencies:
+      '@75lb/nature': latest
+    peerDependenciesMeta:
+      '@75lb/nature':
+        optional: true
+
+  command-line-usage@7.0.4:
+    resolution:
+      {
+        integrity: sha512-85UdvzTNx/+s5CkSgBm/0hzP80RFHAa7PsfeADE5ezZF3uHz3/Tqj9gIKGT9PTtpycc3Ua64T0oVulGfKxzfqg==,
+      }
+    engines: { node: '>=12.20.0' }
 
   commander@11.1.0:
     resolution:
@@ -8173,6 +8348,13 @@ packages:
       }
     engines: { node: '>=12' }
 
+  dashdash@1.14.1:
+    resolution:
+      {
+        integrity: sha512-jRFi8UDGo6j+odZiEpjazZaWqEal3w/basFjQHQEwVtZJGDpxbH1MeYluwCS8Xq5wmLJooDlMgvVarmWfGM44g==,
+      }
+    engines: { node: '>=0.10' }
+
   data-uri-to-buffer@4.0.1:
     resolution:
       {
@@ -8296,6 +8478,12 @@ packages:
       }
     engines: { node: '>=4' }
 
+  dequeue@1.0.5:
+    resolution:
+      {
+        integrity: sha512-2FIVJZTaWhUj0Y2uKmDAasTP6ZwFWRjkRc01MYN5jFm96iIzkYyNzGADfJ13C5W7CTN7XO9mBYDcVB68eNybBA==,
+      }
+
   destr@2.0.5:
     resolution:
       {
@@ -8341,6 +8529,12 @@ packages:
         integrity: sha512-WkrWp9GR4KXfKGYzOLmTuGVi1UWFfws377n9cc55/tb6DuqyF6pcQ5AbiHEshaDpY9v6oaSr2XCDidGmMwdzIA==,
       }
     engines: { node: '>=8' }
+
+  dns-equal@1.0.0:
+    resolution:
+      {
+        integrity: sha512-z+paD6YUQsk+AbGCEM4PrOXSss5gd66QfcVBFTKR/HpFL9jCqikS94HYwKww6fQyO7IxrIIyUu+g0Ka9tUS2Cg==,
+      }
 
   dns-packet@5.6.1:
     resolution:
@@ -8439,6 +8633,12 @@ packages:
       }
     engines: { node: '>= 0.4' }
 
+  ecc-jsbn@0.1.2:
+    resolution:
+      {
+        integrity: sha512-eh9O+hwRHNbG4BLTjEl3nw044CkGm5X6LoaCf7LPp7UU8Qrt47JYNi6nPX8xjW97TKGKm1ouctg0QSpZe9qrnw==,
+      }
+
   ee-first@1.1.1:
     resolution:
       {
@@ -8529,6 +8729,13 @@ packages:
         integrity: sha512-dtJUTepzMW3Lm/NPxRf3wP4642UWhjL2sQxc+ym2YMj1m/H2zDNQOlezafzkHwn6sMstjHTwG6iQQsctDW/b1A==,
       }
     engines: { node: ^12.20.0 || ^14.13.1 || >=16.0.0 }
+
+  env-paths@4.0.0:
+    resolution:
+      {
+        integrity: sha512-pxP8eL2SwwaTRi/KHYwLYXinDs7gL3jxFcBYmEdYfZmZXbaVDvdppd0XBU8qVz03rDfKZMXg1omHCbsJjZrMsw==,
+      }
+    engines: { node: '>=20' }
 
   envinfo@7.21.0:
     resolution:
@@ -9017,6 +9224,18 @@ packages:
       }
     engines: { node: '>=20' }
 
+  find-replace@5.0.2:
+    resolution:
+      {
+        integrity: sha512-Y45BAiE3mz2QsrN2fb5QEtO4qb44NcS7en/0y9PEVsg351HsLeVclP8QPMH79Le9sH3rs5RSwJu99W0WPZO43Q==,
+      }
+    engines: { node: '>=14' }
+    peerDependencies:
+      '@75lb/nature': latest
+    peerDependenciesMeta:
+      '@75lb/nature':
+        optional: true
+
   find-root@1.1.0:
     resolution:
       {
@@ -9181,6 +9400,12 @@ packages:
     resolution:
       {
         integrity: sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA==,
+      }
+
+  getpass@0.1.7:
+    resolution:
+      {
+        integrity: sha512-0fzj9JxOLfJ+XGLhR8ze3unN0KZCgZwiSSDz168VERjK8Wl8kVSdcu2kspd4s4wtAa1y/qrVRiAA0WclVsu0ng==,
       }
 
   giget@3.3.1:
@@ -9395,6 +9620,14 @@ packages:
         integrity: sha512-6pEjquH3rqaI6cYAXYPcz9MS4rY6R4ngRgrgfDshRptUZIc3lw0MCIJIGDj9++mfySOuPTHB4nrSW99BCvOPIA==,
       }
 
+  hexy@0.4.0:
+    resolution:
+      {
+        integrity: sha512-HxJ6HCV/zrSBeAVRNEhr3CE6yTlCYklMHfCVfJkp7kC+HJqSP1SQ+howWPiHK37t++ELUtgoAoGJut5HyRhIvg==,
+      }
+    engines: { node: '>=14.0.0' }
+    hasBin: true
+
   hls.js@1.7.4:
     resolution:
       {
@@ -9530,6 +9763,12 @@ packages:
         integrity: sha512-Z+8unD6em/MJwyrkWQ2M3wygRGI1+MztbutiNwk1DCuEPXOZRWGjtcMPZYP1exY9iNZMhd7ZOSMQSo9WYtiQRw==,
       }
     hasBin: true
+
+  humanize@0.0.9:
+    resolution:
+      {
+        integrity: sha512-bvZZ7vXpr1RKoImjuQ45hJb5OvE2oJafHysiD/AL3nkqTZH2hFCjQ3YZfCd63FefDitbJze/ispUPP0gfDsT2Q==,
+      }
 
   hyperdyperid@1.2.0:
     resolution:
@@ -9809,6 +10048,13 @@ packages:
       }
     engines: { node: '>=0.10.0' }
 
+  is-safe-filename@0.1.1:
+    resolution:
+      {
+        integrity: sha512-4SrR7AdnY11LHfDKTZY1u6Ga3RuxZdl3YKWWShO5iyuG5h8QS4GD2tOb04peBJ5I7pXbR+CGBNEhTcwK+FzN3g==,
+      }
+    engines: { node: '>=20' }
+
   is-stream@2.0.1:
     resolution:
       {
@@ -9946,6 +10192,12 @@ packages:
         integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==,
       }
     hasBin: true
+
+  jsbn@0.1.1:
+    resolution:
+      {
+        integrity: sha512-UVU9dibq2JcFWxQPA6KCqj5O42VOmAY3zQUfEKxU0KpTGXwNoCjkX1e13eHNvw/xPynt6pU0rZ1htjWTNTSXsg==,
+      }
 
   jscpd-darwin-arm64@5.4.3:
     resolution:
@@ -10317,6 +10569,12 @@ packages:
       }
     engines: { node: '>=10' }
 
+  lodash.camelcase@4.3.0:
+    resolution:
+      {
+        integrity: sha512-TwuEnCnxbc3rAvhf/LbG7tJUDzhqXyFnv3dtzLOPgCG/hODL7WFnsbwktkD7yUV0RrreP/l1PALq/YSg6VvjlA==,
+      }
+
   lodash.debounce@4.0.8:
     resolution:
       {
@@ -10327,6 +10585,18 @@ packages:
     resolution:
       {
         integrity: sha512-t7j+NzmgnQzTAYXcsHYLgimltOV1MXHtlOWf6GjL9Kj8GK5FInw5JotxvbOs+IvV1/Dzo04/fCGfLVs7aXb4Ag==,
+      }
+
+  lodash.partition@4.6.0:
+    resolution:
+      {
+        integrity: sha512-35L3dSF3Q6V1w5j6V3NhNlQjzsRDC/pYKCTdYTmwqSib+Q8ponkAmt/PwEOq3EmI38DSCl+SkIVwLd+uSlVdrg==,
+      }
+
+  lodash.sortby@4.7.0:
+    resolution:
+      {
+        integrity: sha512-HDWXG8isMntAyRF5vZ7xKuEvOhT4AhlRt/3czTSjvGUxjYCBVRQY48ViDHyfYz9VIoBkW4TMGQNapx+l3RUwdA==,
       }
 
   lodash.uniq@4.5.0:
@@ -10812,6 +11082,473 @@ packages:
       }
     engines: { node: ^12.20.0 || ^14.13.1 || >=16.0.0 }
 
+  node-opcua-address-space-base@2.187.32:
+    resolution:
+      {
+        integrity: sha512-/SqGk94EmHp4t57CFzCE5PjdjnH2xdwb6mdncSOBrMknUJI6lbAuboyE/fCKjUlKrzQLAc3vTjHfgMlbj3Pn9g==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-address-space-for-conformance-testing@2.188.1:
+    resolution:
+      {
+        integrity: sha512-LtkMXVvXQDHKsuksx6SoEaf9I3BKmhydG/pMV0yRmvFhuqjZelSiW7uu5tTqnD/GrQzCPzEqwMkVb24qAP0Aqg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-address-space-store@2.187.32:
+    resolution:
+      {
+        integrity: sha512-Us50XD0e1OneQSji+a6jILJxHZZqJeKHqxvQxmeoiX88fPgujSEspv788wODW8aF+AZXoi3pX0tJzAJggngEww==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-address-space@2.188.1:
+    resolution:
+      {
+        integrity: sha512-oDWuQWc6tUEZvQFI97y0XAy/zY1e8YFMUJ2u3b9v3MqKYi75KtkZPo8HIZF4v5vszZuTNuMoV+blbJabkIp6vA==,
+      }
+    engines: { node: '>=22.13.0' }
+    hasBin: true
+
+  node-opcua-aggregates@2.188.1:
+    resolution:
+      {
+        integrity: sha512-FQeKi78cQzlx/yrd+IXjakb2OBomvRVqVzuminMrvcelafmyqR3QI7TiPOsZmRWSG7pMDIuHzXkjZf0HmI5nag==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-alarm-condition@2.187.35:
+    resolution:
+      {
+        integrity: sha512-nqxwGTjWSIJIlUuIMugP/awAy58qH4QNhDfdlaEBOreNJgsbq6OfIIgUJ2Z1nTQvSJ/jF6mfvk/eHIPar7a6og==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-assert@2.186.7:
+    resolution:
+      {
+        integrity: sha512-rBihYif7mYsC0xZ3dyQRswjEU5kuCd4RESFb1MKFo0LFFSUCZXp6Ob5bvwdEnBD41zdYA7ew3fCByqZsyz4wmg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-basic-types@2.187.32:
+    resolution:
+      {
+        integrity: sha512-4oN0DZCXNa4SEcq4QImck7CO9BoOThVFlw7tN2SeSuVsn8/pJHJ0MVNR4nCYaDPTJKiwwE/I0QEbCY5vkwEruw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-binary-stream@2.187.28:
+    resolution:
+      {
+        integrity: sha512-6yb6V/93ZjvRg/dc1lJODkLIw4MhEX7w3wjn5xmC5ll/40n6oLE+w7mFDAcUrVU9z4qSx1PGvkFL3Q2m4sGFGg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-buffer-utils@2.187.28:
+    resolution:
+      {
+        integrity: sha512-xD4khF3hEILe6jZJb9DOB7PXpIRfnGbEJGh3gLMbrqPVLpTSayezSIkQyFOTtOV0a0VI7XFCC5ChG9M7cLIzxA==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-certificate-manager@2.187.35:
+    resolution:
+      {
+        integrity: sha512-MtUplpzxiBknm9n/J4F3VR7eOMbOQVkpPCAlJ6YUUVA2N4kdJlFCU63O2mrUSX1+1qUjNgFG/MI9K7kk4DMbYw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-chunkmanager@2.187.32:
+    resolution:
+      {
+        integrity: sha512-JVCjogLo3HFJLw5a87g31t5r+s3ee+CcnMKAAnKego2N4NcOscaUtukiSSItizCB92Xz7w9DL0RavRfy0QGxhw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-client-dynamic-extension-object@2.187.35:
+    resolution:
+      {
+        integrity: sha512-GTuHtBd4+BN51sWq5J5phnwVLPm0S98n0GCqllzfX9cmm90kFki9Z27wWBQodiuS/pbbPR2wUunM979ioIg5Zg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-client-proxy@2.187.35:
+    resolution:
+      {
+        integrity: sha512-UBdCJ/HMSIsWLkpWrLHtHSCqxalV2uBT9Rn110Gpij9Kcas2y44bxVH0Ne2uuayrqszhO/UP7SLxQGjGds93mw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-client@2.188.1:
+    resolution:
+      {
+        integrity: sha512-nUbYFqeWmCWxm3CZsjGBWj6/Cy+snBo+Cwp0deHwa0aj1WlrOE5mFBeW6/JkNB8qhvc6TreCLyLfg5dEluheOw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-common@2.187.32:
+    resolution:
+      {
+        integrity: sha512-GVI/CMGJhglJVLvNa9HLAbZGQBaGILBC3XlZoiLT5uwyhjg+9/rQiKlHT8zmSoLsKmuZRuUMn2CKwFS5SHaB3A==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-constants@2.185.0:
+    resolution:
+      {
+        integrity: sha512-0H/It463ZKlgzQnrsGGcskI933vGGPmf4zCyM5Hb2jmlrImqpnM38xZMBi7ZDHzK2abUbewA73GftStlubRveA==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-crypto@6.2.5:
+    resolution:
+      {
+        integrity: sha512-eArawPaMhCKO/qXJ8znsfutCh7MuABsNfSSD2w8t3djwuv3y1dUOl+0Rrh7P3zfujOGG3avdCsSdQUAtzkf7mQ==,
+      }
+    peerDependencies:
+      node-opcua-crypto-web: ^6.0.0
+    peerDependenciesMeta:
+      node-opcua-crypto-web:
+        optional: true
+
+  node-opcua-data-access@2.187.32:
+    resolution:
+      {
+        integrity: sha512-bPl71iRL55sJ+S+XbcKieXkE+J3tBkheSGmnnHrLjXWsfC1J2eq/DRYvR50k9E0I1hDDb0pbTG8BNlM56pCCAw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-data-model@2.187.32:
+    resolution:
+      {
+        integrity: sha512-P4CwgXAFSuPSU1WCRoJWxlIDlozdQglHO6rpImLJxD8yD/x02TxqNkCtgs4EIVbYaItaTTb0vOXuJCtMjcebGw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-data-value@2.187.32:
+    resolution:
+      {
+        integrity: sha512-By2WinbFYnT31J9+2H7BODmluzWRkgVCVZ/vP6hWOIjqdad1kGJuXUTg6GqNi6m5Ft6kcV7MEssyv0KCtHz/DQ==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-date-time@2.187.28:
+    resolution:
+      {
+        integrity: sha512-rZIQcVRbKx8SPKfDX5ZlNZonkd/JeB7Sroncggb8O3L32cY3iy0nbK/qTjOy4dEUBeLH9DdiYSiowGeh6GNlDg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-debug@2.186.7:
+    resolution:
+      {
+        integrity: sha512-xWEpA1gRtHAQaSleKqUv4Vej30RRFa+jzCygkmN7ZKLpCKy0DQi1sq5lef5StfLyav0eejV7XorXw3WHfJGXWA==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-enum@2.187.28:
+    resolution:
+      {
+        integrity: sha512-ngmlmJNSNoAXiKfAvDCsTjCVspkfkp/8Nd6m+IUnKDHAZP1qHaSsZLWfkoxysayShLCVfs5+R7/MYQ2MyLgxXA==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-extension-object@2.187.32:
+    resolution:
+      {
+        integrity: sha512-yIxTn4YRtRakBjlINzFBppyj/rcPbF1rqy3KQbobo7SGFM1YfDsstakd3vcIaIUEQPH0lIKfboBCaRsvY98OGg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-factory@2.187.32:
+    resolution:
+      {
+        integrity: sha512-4iKI+dhju210qg8euHOMzypOAK0PpkG1abKkoa6oeITKU1sLDSzcmlgW4onPPkoXtP3jk4A9vypTf+CzHXXa6A==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-guid@2.184.0:
+    resolution:
+      {
+        integrity: sha512-g5umlVt7MALZdvBNE0dK6uPlXsjhdLRrJRpT8hqMw847nuMfBIkdLKpccoz8fH61s3KOF8UOmHZTpTVHXSmNgw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-hostname@2.187.6:
+    resolution:
+      {
+        integrity: sha512-zTLtwnmFTduEeIjaTc9xRNWEPODvDm8CGajQMMyFmpCABIrd8i8cps9YcIU5ZJLite5aS7WsW1K8y1VeQDg0kg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-json@2.188.1:
+    resolution:
+      {
+        integrity: sha512-feL0/6c/f8vEh2YaEvy5bPYJob9y1H/OiXqJpo8FziOBEXWSYmoS1C0o1uAPu3kBLdkHE5qg1LoFsK56ddRcsw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-nodeid@2.187.32:
+    resolution:
+      {
+        integrity: sha512-UJGHUrz9C7ysi+pHVKZgyemw6baZXqFA7A+oHa1bjH//fYQRwYBHr5qq7ussFmHyVD+NQVohzaIRYOmxIJBlHw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-nodeset-ua@2.187.32:
+    resolution:
+      {
+        integrity: sha512-bsuk4S4Jo8pqtMmzOqkfbx/6R/5BII+D/TBLOq+kvMdzvD2x3DiPI/lhW8Dz0QqKLNRWCpHlcV2AHTCQO9DgQw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-nodesets@2.187.4:
+    resolution:
+      {
+        integrity: sha512-1O0FKlTSmTLqi0r+VVEoDQyt5FZKgxqYlf5LB0dNcw26oSnPZkBPEjywW9/tzCrJZbeK1TEA8tawZ0KYbwrq4Q==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-numeric-range@2.187.32:
+    resolution:
+      {
+        integrity: sha512-ruvnZTJV5ZgXWG2afV8qKMrHo4bTMoYyHCaCw97uRZFv1vC9PCyf2w58YBo6HNl/aCDA5wsD67BDle63ByctZA==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-object-registry@2.186.7:
+    resolution:
+      {
+        integrity: sha512-3bcG0IHBvM0DghgOpR4wh0ZfiwGK4CCpBYr6aSQtNyVOp5DcY/YgpIlBi4/qa2M1ErL+SPm7z1RGaSr3oLHbPQ==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-packet-analyzer@2.187.32:
+    resolution:
+      {
+        integrity: sha512-KCNKDoMC96jDYgPKfelKtondCLm4md809xe2S8/F2vA06yxxqdQisIu0n4GcWgJx4AQqvQZEvS7hxKIpMi49JA==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-packet-assembler@2.187.32:
+    resolution:
+      {
+        integrity: sha512-nYXLLlbyZcxi2Baz+/zxPByL8ROXgRdKV8Ds3xvooS24HBWs8HriLBpnf4sWwaunuTS5+hsyxcm4Alik4qFTBA==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-pki@7.1.6:
+    resolution:
+      {
+        integrity: sha512-eCUzg9x2lkUxklufU3ppt9S427Ck15tN7iaQZMbC16yG/JMdkyRH1N0GuPMrR7J7Ba9NkrUwSpj75zeLFf2u1g==,
+      }
+    hasBin: true
+
+  node-opcua-pseudo-session@2.187.35:
+    resolution:
+      {
+        integrity: sha512-ekFAKjCgwB07z8DhENI82PPgkpg9LrMNEb+Tjteh4L1xr4IPFPd4AW3BhKrVLlaDiP1FWeD+MDRKTTbII8WmBg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-schemas@2.187.32:
+    resolution:
+      {
+        integrity: sha512-NuqQU+Besjmpy6JCgcP1Fx7OdghKHwSQpv0OprOqOe+LfD0206EGjTIeRI16xsNjNtQuSHC7yrfUKis5rG+sRg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-secure-channel@2.187.35:
+    resolution:
+      {
+        integrity: sha512-Kd9N2SEF0FQPIehDHoUQO+H7NVR3cSOuo+rhEInbhNWKvy3iOcHqNdrSWbNot4DwOUeNIPawnkHTx/peEAycTQ==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-server-discovery@2.188.1:
+    resolution:
+      {
+        integrity: sha512-iPMw44uxZf7NIzCNW7CQrtPVVSFACoxK+XHNaxBG43YyZ0w10gcKvRqCVxhcLQe0yrjeaUbLPwC2xHGaGkaSJg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-server@2.188.1:
+    resolution:
+      {
+        integrity: sha512-FyIjmNgQE8L2+5iTF3j5FstlL6ZaDmnJon9Nv5H6HNGEdNxkW+SKA6hQF4AD7Ganzi1d6eC0lHhQIBDRPoETOQ==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-browse@2.187.32:
+    resolution:
+      {
+        integrity: sha512-pSxis5e+R6gicL+tbtEsXKDb1rh8uYq2hU1p5RiX1d1tmPhKOEAPYFA3dISE/1CDdKtBrJIf71jvsj8rxFfe6Q==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-call@2.187.32:
+    resolution:
+      {
+        integrity: sha512-7oD+YQQgLPwvRJrC0zbUJ5D/JFQvtgzDMzCrfvZhaOIBfA0Jvvt7BKde1m2rgqTtTDJReZtcW2W5XEY+IoJLiQ==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-discovery@2.187.32:
+    resolution:
+      {
+        integrity: sha512-P9A5i+7ja36qwoW3PNbBo2JZtKb13BUSNEJ+zjNubBf8zHApy09myclJR4szkp5z7c8NLp71cqqzk56jeaINIw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-endpoints@2.187.32:
+    resolution:
+      {
+        integrity: sha512-26QWmNVyqqfnFXJqn7++le13eCL61+eYS47N8HgbWfJHlYYhKAbpgjxkfhkufDugnnoEA08EyOxCPwb83x+mFQ==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-filter@2.187.32:
+    resolution:
+      {
+        integrity: sha512-Q4C2Zn6eh6xqnhZua0rvYpGmoA74fOXtXvH4fjoYYhUNjYiSiDi+joi48irTHL1QO9sDJFSeB04px4EWdEekjQ==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-history@2.187.32:
+    resolution:
+      {
+        integrity: sha512-kdEgQgKE2ndgNeNQ8YT3Hq2m16aoeYZl7NOuJf4nJDC1ogjy7mvEME7UWNLfZ7yrNeHc4e+q4UPD89XpmA6rNg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-node-management@2.187.32:
+    resolution:
+      {
+        integrity: sha512-H8dE9V9SY0yo6GOFo2V82KMZi25GCPiAxKHF7YfCS9dHHA6do3hOxKy4IS1EeCG8ZJXlGgDghkdSvEcqAGXv3g==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-query@2.187.32:
+    resolution:
+      {
+        integrity: sha512-Mc8iWl1bhKfcxPoaOMnzC+Pt63TGgf8l+JOnnbVzRtz3ma4X14xh3TMmQtesMmUWjPKOy/qWiMNne5QoQcaMVA==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-read@2.187.32:
+    resolution:
+      {
+        integrity: sha512-dKNlpVlwcVLYRE8LQvS5G9Dyup2qVGziYK/F0h9j9k6SvvLbO15QffbDb0B87mX6W5pdZNgCmqt2p5K6tY91Vg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-register-node@2.187.32:
+    resolution:
+      {
+        integrity: sha512-WVUBAtN4cJjHxbSFBUgeqnO/CkwQfHrbJNDlqM/tnxxrbLx+z8hmdnyD/TQtrtx9uTm2X2IrAooTu/UoXUwQtg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-secure-channel@2.187.32:
+    resolution:
+      {
+        integrity: sha512-MySMgacD8RfSzPQdxzElKFChcfdd0T8otyMahxkmmqt+zMdHvUtL3RkuSVvyXm1Qs1P8Dp3+1Al+chFdkP/g2Q==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-session@2.187.32:
+    resolution:
+      {
+        integrity: sha512-B5wkUk1+Ki83JZHD7aAMQ8e6Q+Iba+s55rGmR6tCCgxbUD5i3JaHsKPzOP7TTVTHyGaL5Z2N+1HUqme0QokodQ==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-subscription@2.187.35:
+    resolution:
+      {
+        integrity: sha512-XO3fowlAfdoDjE8uoCEasoAC5ssZaUrNjuY6YLa0mynWgF3CeLuBnAK/w1DcRqtjZpXQz/29o8n/iLMjH9Ey8A==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-translate-browse-path@2.187.32:
+    resolution:
+      {
+        integrity: sha512-w9VkQxVMeqFuEeOHAPIyCkYaxUgw7ibibQmj6jgn+lAsAbyq5TVsNnHeRgaGmxRPYwh8XyIa0ZKOtPP2TVa4IQ==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-service-write@2.187.32:
+    resolution:
+      {
+        integrity: sha512-o5+/W/JA9+xo2Nni7KcOaqo0KNNchX+NBVFQodxcysx0HQGiSD3msscMzH2XsiPRc2rCNmxhfOlzeMpPmXt6vg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-status-code@2.187.28:
+    resolution:
+      {
+        integrity: sha512-6HBRpru433isXF2Uzb/bOOT24wULfCIB9sCBeipWNMgNmyhEGt7S5TyJ2/NPamMMeWy+N6WoLPVj9khEAqQ1Kg==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-transport@2.187.32:
+    resolution:
+      {
+        integrity: sha512-BDA41mBiDJd8rEz8pf94pX9J2eKpHfGqBgvH6joKWF9BzUCcB1l/EybNNuuNucgpRTKSEZH617DUycsdwXGdog==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-types@2.187.32:
+    resolution:
+      {
+        integrity: sha512-93cfYsLpkBB6KHL6ZF5K/0REfftMDEp3rJDHzAmgTVAdUkDyK50z6shy27QavWkIg+XbjnoCDQmB2k1I46WvXw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-uanodeset-json@2.188.1:
+    resolution:
+      {
+        integrity: sha512-gg5OOhMsaubtmVjWLgQn+R6Q/qoHg0LRPPZkpuoyVoM6jBKrJcmWNYlHsu4FOVxPdqTKSQsp1+nPoxiM6kygdQ==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-utils@2.187.28:
+    resolution:
+      {
+        integrity: sha512-5hbimXZmdK7kHQTZvbxc+gH9VnOJLlKqe3JE/F8szDC8ggcv/g264H1vKtqRDSA3K2q4xfosUnW/9Vn2Jv6pQw==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-variant@2.187.32:
+    resolution:
+      {
+        integrity: sha512-M2kVoznTW/yeQM7pb2JUeguSRFp3t2d7bgCm5hn3tmZIVlJJc6nGJuLdDnm5TJQhZiq3aZyAzpTw9gUF1Ldk5A==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-vendor-diagnostic@2.188.1:
+    resolution:
+      {
+        integrity: sha512-g5rCja65kCrlBelNj9llT573PXtC+gLPGMd1eV0bFEBdTbjsNIahUkBLuIHAxsPAqHmPMFoqQCaj8soEmKtU3w==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua-xml2json@2.187.28:
+    resolution:
+      {
+        integrity: sha512-lBMSGnIZWr/JhwOVuMMFu8aq5TM1A1rrLIen8Y8ktUCv8+mclvnXLJLS4rwcCrYz9jVCovBUMgc4YZNglGuL4A==,
+      }
+    engines: { node: '>=22.13.0' }
+
+  node-opcua@2.188.1:
+    resolution:
+      {
+        integrity: sha512-TyiDv27Bxls+VrIE/dpHE933gMUCmzosKBsRmIsd7srx3m6GZYkyZRe6wL8dFLFY90F3gJmNJIwpmAa5SuLiTA==,
+      }
+    engines: { node: '>=22.13.0' }
+
   node-releases@2.0.59:
     resolution:
       {
@@ -11113,6 +11850,12 @@ packages:
     resolution:
       {
         integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==,
+      }
+
+  pend@1.2.0:
+    resolution:
+      {
+        integrity: sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg==,
       }
 
   perfect-debounce@2.1.0:
@@ -11841,6 +12584,13 @@ packages:
         integrity: sha512-choctRBIV9EMT9WGAZHn3V7t0Z2pMQyl0EZE6pFc/6ml3ssw7Dlf/oAOvFwjm1HVsqfQN8GfeFyJ+d8tRzqueQ==,
       }
 
+  precond@0.2.3:
+    resolution:
+      {
+        integrity: sha512-QCYG84SgGyGzqJ/vlMsxeXd/pgL/I94ixdNFyh1PusWmTCyVfPJjZ1K1jvHtsbfnXQs2TSkEP2fR7QiMZAnKFQ==,
+      }
+    engines: { node: '>= 0.6' }
+
   prelude-ls@1.2.1:
     resolution:
       {
@@ -12149,6 +12899,13 @@ packages:
       }
     engines: { node: '>=8.10.0' }
 
+  readdirp@4.1.2:
+    resolution:
+      {
+        integrity: sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg==,
+      }
+    engines: { node: '>= 14.18.0' }
+
   readdirp@5.1.1:
     resolution:
       {
@@ -12455,6 +13212,14 @@ packages:
     engines: { node: '>=10' }
     hasBin: true
 
+  semver@7.8.6:
+    resolution:
+      {
+        integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==,
+      }
+    engines: { node: '>=10' }
+    hasBin: true
+
   send@0.19.2:
     resolution:
       {
@@ -12717,6 +13482,14 @@ packages:
       }
     engines: { bun: '>=1.0.0', deno: '>=2.0.0', node: '>=12.0.0' }
 
+  sshpk@1.18.0:
+    resolution:
+      {
+        integrity: sha512-2p2KJZTSqQ/I3+HX42EpYOa2l3f8Erv8MWKsy2I9uf4wA7yFIkXRffYdsx86y6z4vHtV8u7g+pPlr8/4ouAxsQ==,
+      }
+    engines: { node: '>=0.10.0' }
+    hasBin: true
+
   stable-hash-x@0.2.0:
     resolution:
       {
@@ -12769,6 +13542,12 @@ packages:
     resolution:
       {
         integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==,
+      }
+
+  sterfive-bonjour-service@1.1.4:
+    resolution:
+      {
+        integrity: sha512-QqDpnBb3KLD6ytdY2KSxsynw1jJAvzfOloQt83GQNXO6CGf84ZY+37tpOEZo1FzgUkFiVsL7pYyg71olDppI/w==,
       }
 
   string-env-interpolation@1.0.1:
@@ -12905,6 +13684,13 @@ packages:
       }
     engines: { node: '>=22.12.0' }
 
+  table-layout@4.1.1:
+    resolution:
+      {
+        integrity: sha512-iK5/YhZxq5GO5z8wb0bY1317uDF3Zjpha0QFFLA8/trAoiLbQD0HUbMesEaxyzUgDxi2QlcbM8IvqOlEjgoXBA==,
+      }
+    engines: { node: '>=12.17' }
+
   tapable@2.3.3:
     resolution:
       {
@@ -12924,6 +13710,12 @@ packages:
     resolution:
       {
         integrity: sha512-uuVGNWzgJ4yhRaNSiubPY7OjISw4sw4E5Uv0wbjp+OzcbmVU/rsT8ujgcXJhn9ypzsgr5vlzpPqP+MBBKcGvbg==,
+      }
+
+  thenify-ex@4.4.0:
+    resolution:
+      {
+        integrity: sha512-YHA/2DlY1vWpqGLCc7BzdT9aTrqyHCbsX5J3zbW68LLeD4RPwd+2tMEWshMP+27ikuTnaeKbFDmjqc7fKWmDew==,
       }
 
   thingies@2.6.1:
@@ -13208,6 +14000,12 @@ packages:
       }
     hasBin: true
 
+  tweetnacl@0.14.5:
+    resolution:
+      {
+        integrity: sha512-KXXFFdAbFXY4geFIwoyNK+f5Z1b7swfXABfL7HXCmoIWMKU3dmS26672A4EeQtDzLKy7SXmfBu51JolvEKwtGA==,
+      }
+
   type-check@0.4.0:
     resolution:
       {
@@ -13263,6 +14061,13 @@ packages:
       }
     engines: { node: '>=16.20.0' }
     hasBin: true
+
+  typical@7.3.0:
+    resolution:
+      {
+        integrity: sha512-ya4mg/30vm+DOWfBg4YK3j2WD6TWtRkCbasOJr40CseYENzCUby/7rIvXA99JGsQHeNxLbnXdyLLxKSv3tauFw==,
+      }
+    engines: { node: '>=12.17' }
 
   uc.micro@2.1.0:
     resolution:
@@ -13570,6 +14375,12 @@ packages:
       }
     engines: { node: '>= 8' }
 
+  webcrypto-core@1.9.2:
+    resolution:
+      {
+        integrity: sha512-gsXecm82UQNlTBURJGuqOWy1Ww08S3kZUcr3aOJS02Pk0xLtkfeUAVC0u0xhgdonFme80edSJUIJyuvL/7250Q==,
+      }
+
   webgl-constants@1.1.1:
     resolution:
       {
@@ -13738,6 +14549,13 @@ packages:
       }
     engines: { node: '>=0.10.0' }
 
+  wordwrapjs@5.1.1:
+    resolution:
+      {
+        integrity: sha512-0yweIbkINJodk27gX9LBGMzyQdBDan3s/dEAiwBOj+Mf0PPyWL6/rikalkv8EeD0E8jm4o5RXEOrFTP3NXbhJg==,
+      }
+    engines: { node: '>=12.17' }
+
   worker-factory@7.0.51:
     resolution:
       {
@@ -13841,6 +14659,13 @@ packages:
       }
     engines: { node: '>=18' }
 
+  xml-writer@1.7.0:
+    resolution:
+      {
+        integrity: sha512-elFVMRiV5jb59fbc87zzVa0C01QLBEWP909mRuWqFqrYC5wNTH5QW4AaKMNv7d6zAsuOulkD7wnztZNLQW0Nfg==,
+      }
+    engines: { node: '>=0.4.0' }
+
   xmlchars@2.2.0:
     resolution:
       {
@@ -13902,6 +14727,13 @@ packages:
         integrity: sha512-9OpKOLeaoNFecEp7P6iYbzze/5CqWoH7N3SMs/6y1XF4nMvFMspEGZzJ6uFi9MmQwXhyzqYoSEKO3tvA3Z/o2w==,
       }
     engines: { node: ^20.19.0 || ^22.12.0 || >=23 }
+
+  yauzl@3.4.0:
+    resolution:
+      {
+        integrity: sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==,
+      }
+    engines: { node: '>=12' }
 
   yocto-queue@0.1.0:
     resolution:
@@ -15411,12 +16243,12 @@ snapshots:
 
   '@emnapi/wasi-threads@1.2.1':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
     optional: true
 
   '@emnapi/wasi-threads@1.2.2':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
     optional: true
 
   '@emotion/babel-plugin@11.13.5(supports-color@10.2.2)':
@@ -15895,7 +16727,7 @@ snapshots:
       '@whatwg-node/promise-helpers': 1.3.2
       dataloader: 2.2.3
       graphql: 17.0.2
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@graphql-tools/code-file-loader@8.1.43(graphql@17.0.2)(supports-color@10.2.2)':
     dependencies:
@@ -16849,6 +17681,14 @@ snapshots:
   '@oxc-resolver/binding-win32-x64-msvc@11.24.2':
     optional: true
 
+  '@peculiar/asn1-asym-key@2.11.1':
+    dependencies:
+      '@peculiar/asn1-pkcs8': 2.11.1
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      asn1js: 3.1.0
+      tslib: 2.9.1
+
   '@peculiar/asn1-cms@2.11.0':
     dependencies:
       '@peculiar/asn1-schema': 2.11.0
@@ -16887,6 +17727,13 @@ snapshots:
       asn1js: 3.1.0
       tslib: 2.9.1
 
+  '@peculiar/asn1-pkcs8@2.11.1':
+    dependencies:
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
+      asn1js: 3.1.0
+      tslib: 2.9.1
+
   '@peculiar/asn1-pkcs9@2.11.0':
     dependencies:
       '@peculiar/asn1-cms': 2.11.0
@@ -16911,10 +17758,24 @@ snapshots:
       asn1js: 3.1.0
       tslib: 2.9.1
 
+  '@peculiar/asn1-schema@2.11.1':
+    dependencies:
+      '@peculiar/utils': 2.0.3
+      asn1js: 3.1.0
+      tslib: 2.9.1
+
   '@peculiar/asn1-x509-attr@2.11.0':
     dependencies:
       '@peculiar/asn1-schema': 2.11.0
       '@peculiar/asn1-x509': 2.11.0
+      asn1js: 3.1.0
+      tslib: 2.9.1
+
+  '@peculiar/asn1-x509-post-quantum@2.11.1':
+    dependencies:
+      '@peculiar/asn1-asym-key': 2.11.1
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/asn1-x509': 2.11.1
       asn1js: 3.1.0
       tslib: 2.9.1
 
@@ -16925,9 +17786,28 @@ snapshots:
       asn1js: 3.1.0
       tslib: 2.9.1
 
+  '@peculiar/asn1-x509@2.11.1':
+    dependencies:
+      '@peculiar/asn1-schema': 2.11.1
+      '@peculiar/utils': 2.0.3
+      asn1js: 3.1.0
+      tslib: 2.9.1
+
+  '@peculiar/json-schema@1.1.12':
+    dependencies:
+      tslib: 2.9.1
+
   '@peculiar/utils@2.0.3':
     dependencies:
       tslib: 2.9.1
+
+  '@peculiar/webcrypto@1.7.2':
+    dependencies:
+      '@peculiar/asn1-schema': 2.11.0
+      '@peculiar/json-schema': 1.1.12
+      '@peculiar/utils': 2.0.3
+      tslib: 2.9.1
+      webcrypto-core: 1.9.2
 
   '@peculiar/x509@1.14.3':
     dependencies:
@@ -16940,6 +17820,20 @@ snapshots:
       '@peculiar/asn1-x509': 2.11.0
       pvtsutils: 1.3.6
       reflect-metadata: 0.2.2
+      tslib: 2.9.1
+      tsyringe: 4.10.0
+
+  '@peculiar/x509@2.2.0':
+    dependencies:
+      '@peculiar/asn1-cms': 2.11.0
+      '@peculiar/asn1-csr': 2.11.0
+      '@peculiar/asn1-ecc': 2.11.0
+      '@peculiar/asn1-pkcs9': 2.11.0
+      '@peculiar/asn1-rsa': 2.11.0
+      '@peculiar/asn1-schema': 2.11.0
+      '@peculiar/asn1-x509': 2.11.0
+      '@peculiar/asn1-x509-post-quantum': 2.11.1
+      pvtsutils: 1.3.6
       tslib: 2.9.1
       tsyringe: 4.10.0
 
@@ -17379,6 +18273,10 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
+  '@ster5/global-mutex@3.3.0(proper-lockfile@4.1.2)':
+    optionalDependencies:
+      proper-lockfile: 4.1.2
+
   '@stitches/react@1.2.8(react@19.3.1)':
     dependencies:
       react: 19.3.1
@@ -17413,7 +18311,7 @@ snapshots:
 
   '@tybys/wasm-util@0.10.4':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
     optional: true
 
   '@types/body-parser@1.19.6':
@@ -17471,6 +18369,10 @@ snapshots:
 
   '@types/deep-eql@4.0.2': {}
 
+  '@types/dns-packet@5.6.5':
+    dependencies:
+      '@types/node': 26.6.5
+
   '@types/draco3d@1.4.10': {}
 
   '@types/esrecurse@4.3.1': {}
@@ -17521,6 +18423,11 @@ snapshots:
 
   '@types/mime@1.3.5': {}
 
+  '@types/multicast-dns@7.2.4':
+    dependencies:
+      '@types/dns-packet': 5.6.5
+      '@types/node': 26.6.5
+
   '@types/node@26.6.5':
     dependencies:
       undici-types: 8.9.0
@@ -17568,6 +18475,8 @@ snapshots:
       '@types/node': 26.6.5
 
   '@types/retry@0.12.2': {}
+
+  '@types/semver@7.8.0': {}
 
   '@types/send@0.17.6':
     dependencies:
@@ -18325,15 +19234,25 @@ snapshots:
 
   argparse@2.0.1: {}
 
+  array-back@6.2.3: {}
+
   array-flatten@1.1.1: {}
 
+  array-flatten@2.1.2: {}
+
   array-union@2.1.0: {}
+
+  asn1@0.2.6:
+    dependencies:
+      safer-buffer: 2.1.2
 
   asn1js@3.1.0:
     dependencies:
       pvtsutils: 1.3.6
       pvutils: 1.2.0
       tslib: 2.9.1
+
+  assert-plus@1.0.0: {}
 
   assertion-error@2.0.1: {}
 
@@ -18399,6 +19318,10 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.8
 
+  backoff@2.5.0:
+    dependencies:
+      precond: 0.2.3
+
   balanced-match@4.0.4: {}
 
   base64-js@1.5.1: {}
@@ -18406,6 +19329,10 @@ snapshots:
   baseline-browser-mapping@2.11.29: {}
 
   batch@0.6.1: {}
+
+  bcrypt-pbkdf@1.0.2:
+    dependencies:
+      tweetnacl: 0.14.5
 
   better-result@2.10.0: {}
 
@@ -18482,6 +19409,8 @@ snapshots:
     dependencies:
       run-applescript: 7.1.0
 
+  byline@5.0.0: {}
+
   bytes@3.1.2: {}
 
   bytestreamjs@2.0.1: {}
@@ -18553,12 +19482,18 @@ snapshots:
 
   chai@6.3.0: {}
 
+  chalk-template@0.4.0:
+    dependencies:
+      chalk: 4.1.2
+
   chalk@4.1.2:
     dependencies:
       ansi-styles: 4.3.0
       supports-color: 7.2.0
 
   chalk@5.6.2: {}
+
+  chalk@6.0.1: {}
 
   change-case-all@2.1.0:
     dependencies:
@@ -18582,6 +19517,10 @@ snapshots:
       readdirp: 3.6.0
     optionalDependencies:
       fsevents: 2.3.3
+
+  chokidar@4.0.3:
+    dependencies:
+      readdirp: 4.1.2
 
   chokidar@5.0.0:
     dependencies:
@@ -18652,6 +19591,20 @@ snapshots:
   colorthief@3.5.0(sharp@0.35.5(@types/node@26.6.5)):
     optionalDependencies:
       sharp: 0.35.5(@types/node@26.6.5)
+
+  command-line-args@6.0.2:
+    dependencies:
+      array-back: 6.2.3
+      find-replace: 5.0.2
+      lodash.camelcase: 4.3.0
+      typical: 7.3.0
+
+  command-line-usage@7.0.4:
+    dependencies:
+      array-back: 6.2.3
+      chalk-template: 0.4.0
+      table-layout: 4.1.1
+      typical: 7.3.0
 
   commander@11.1.0: {}
 
@@ -18957,6 +19910,10 @@ snapshots:
     dependencies:
       d3-array: 3.2.4
 
+  dashdash@1.14.1:
+    dependencies:
+      assert-plus: 1.0.0
+
   data-uri-to-buffer@4.0.1: {}
 
   data-urls@8.0.0(@noble/hashes@2.4.0):
@@ -19009,6 +19966,8 @@ snapshots:
 
   dependency-graph@1.0.0: {}
 
+  dequeue@1.0.5: {}
+
   destr@2.0.5: {}
 
   destroy@1.2.0: {}
@@ -19026,6 +19985,8 @@ snapshots:
   dir-glob@3.0.1:
     dependencies:
       path-type: 4.0.0
+
+  dns-equal@1.0.0: {}
 
   dns-packet@5.6.1:
     dependencies:
@@ -19091,6 +20052,11 @@ snapshots:
       es-errors: 1.3.0
       gopd: 1.2.0
 
+  ecc-jsbn@0.1.2:
+    dependencies:
+      jsbn: 0.1.1
+      safer-buffer: 2.1.2
+
   ee-first@1.1.1: {}
 
   effect@3.20.0:
@@ -19124,6 +20090,10 @@ snapshots:
   env-paths@2.2.1: {}
 
   env-paths@3.0.0: {}
+
+  env-paths@4.0.0:
+    dependencies:
+      is-safe-filename: 0.1.1
 
   envinfo@7.21.0: {}
 
@@ -19501,6 +20471,8 @@ snapshots:
       fast-querystring: 1.1.2
       safe-regex2: 5.1.2
 
+  find-replace@5.0.2: {}
+
   find-root@1.1.0: {}
 
   find-up@4.1.0:
@@ -19587,6 +20559,10 @@ snapshots:
   get-tsconfig@4.14.3:
     dependencies:
       resolve-pkg-maps: 1.0.0
+
+  getpass@0.1.7:
+    dependencies:
+      assert-plus: 1.0.0
 
   giget@3.3.1: {}
 
@@ -19713,6 +20689,8 @@ snapshots:
     dependencies:
       hermes-estree: 0.25.1
 
+  hexy@0.4.0: {}
+
   hls.js@1.7.4: {}
 
   hoist-non-react-statics@3.3.2:
@@ -19812,6 +20790,8 @@ snapshots:
       - debug
 
   human-id@4.2.2: {}
+
+  humanize@0.0.9: {}
 
   hyperdyperid@1.2.0: {}
 
@@ -19930,6 +20910,8 @@ snapshots:
     dependencies:
       is-unc-path: 1.0.0
 
+  is-safe-filename@0.1.1: {}
+
   is-stream@2.0.1: {}
 
   is-unc-path@1.0.0:
@@ -20001,6 +20983,8 @@ snapshots:
   js-yaml@4.3.2:
     dependencies:
       argparse: 2.0.1
+
+  jsbn@0.1.1: {}
 
   jscpd-darwin-arm64@5.4.3:
     optional: true
@@ -20206,9 +21190,15 @@ snapshots:
     dependencies:
       p-locate: 5.0.0
 
+  lodash.camelcase@4.3.0: {}
+
   lodash.debounce@4.0.8: {}
 
   lodash.memoize@4.1.2: {}
+
+  lodash.partition@4.6.0: {}
+
+  lodash.sortby@4.7.0: {}
 
   lodash.uniq@4.5.0: {}
 
@@ -20478,6 +21468,840 @@ snapshots:
       fetch-blob: 3.2.0
       formdata-polyfill: 4.0.10
 
+  node-opcua-address-space-base@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-constants: 2.185.0
+      node-opcua-crypto: 6.2.5
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-date-time: 2.187.28
+      node-opcua-debug: 2.186.7
+      node-opcua-extension-object: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-numeric-range: 2.187.32
+      node-opcua-schemas: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-types: 2.187.32
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-address-space-for-conformance-testing@2.188.1:
+    dependencies:
+      node-opcua-address-space: 2.188.1
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-data-access: 2.187.32
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-debug: 2.186.7
+      node-opcua-factory: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-address-space-store@2.187.32:
+    dependencies:
+      node-opcua-address-space-base: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-constants: 2.185.0
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-date-time: 2.187.28
+      node-opcua-nodeid: 2.187.32
+      node-opcua-numeric-range: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-types: 2.187.32
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-address-space@2.188.1:
+    dependencies:
+      '@types/semver': 7.8.0
+      chalk: 6.0.1
+      dequeue: 1.0.5
+      node-opcua-address-space-base: 2.187.32
+      node-opcua-address-space-store: 2.187.32
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-client-dynamic-extension-object: 2.187.35
+      node-opcua-constants: 2.185.0
+      node-opcua-crypto: 6.2.5
+      node-opcua-data-access: 2.187.32
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-date-time: 2.187.28
+      node-opcua-debug: 2.186.7
+      node-opcua-enum: 2.187.28
+      node-opcua-extension-object: 2.187.32
+      node-opcua-factory: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-nodeset-ua: 2.187.32
+      node-opcua-numeric-range: 2.187.32
+      node-opcua-object-registry: 2.186.7
+      node-opcua-pseudo-session: 2.187.35
+      node-opcua-service-browse: 2.187.32
+      node-opcua-service-call: 2.187.32
+      node-opcua-service-history: 2.187.32
+      node-opcua-service-translate-browse-path: 2.187.32
+      node-opcua-service-write: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-types: 2.187.32
+      node-opcua-utils: 2.187.28
+      node-opcua-variant: 2.187.32
+      node-opcua-xml2json: 2.187.28
+      semver: 7.8.6
+      thenify-ex: 4.4.0
+      xml-writer: 1.7.0
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-aggregates@2.188.1(proper-lockfile@4.1.2):
+    dependencies:
+      node-opcua-address-space: 2.188.1
+      node-opcua-assert: 2.186.7
+      node-opcua-constants: 2.185.0
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-numeric-range: 2.187.32
+      node-opcua-server: 2.188.1(proper-lockfile@4.1.2)
+      node-opcua-service-history: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-types: 2.187.32
+      node-opcua-utils: 2.187.28
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - '@75lb/nature'
+      - node-opcua-crypto-web
+      - proper-lockfile
+
+  node-opcua-alarm-condition@2.187.35:
+    dependencies:
+      chalk: 6.0.1
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-constants: 2.185.0
+      node-opcua-data-model: 2.187.32
+      node-opcua-debug: 2.186.7
+      node-opcua-nodeid: 2.187.32
+      node-opcua-pseudo-session: 2.187.35
+      node-opcua-service-filter: 2.187.32
+      node-opcua-service-read: 2.187.32
+      node-opcua-service-subscription: 2.187.35
+      node-opcua-service-translate-browse-path: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-types: 2.187.32
+      node-opcua-utils: 2.187.28
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-assert@2.186.7:
+    dependencies:
+      chalk: 6.0.1
+
+  node-opcua-basic-types@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-buffer-utils: 2.187.28
+      node-opcua-date-time: 2.187.28
+      node-opcua-guid: 2.184.0
+      node-opcua-nodeid: 2.187.32
+      node-opcua-status-code: 2.187.28
+
+  node-opcua-binary-stream@2.187.28:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-buffer-utils: 2.187.28
+
+  node-opcua-buffer-utils@2.187.28: {}
+
+  node-opcua-certificate-manager@2.187.35(proper-lockfile@4.1.2):
+    dependencies:
+      env-paths: 4.0.0
+      node-opcua-assert: 2.186.7
+      node-opcua-common: 2.187.32
+      node-opcua-crypto: 6.2.5
+      node-opcua-debug: 2.186.7
+      node-opcua-object-registry: 2.186.7
+      node-opcua-pki: 7.1.6(proper-lockfile@4.1.2)
+      node-opcua-status-code: 2.187.28
+      thenify-ex: 4.4.0
+    transitivePeerDependencies:
+      - '@75lb/nature'
+      - node-opcua-crypto-web
+      - proper-lockfile
+
+  node-opcua-chunkmanager@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-buffer-utils: 2.187.28
+      node-opcua-factory: 2.187.32
+      node-opcua-packet-assembler: 2.187.32
+
+  node-opcua-client-dynamic-extension-object@2.187.35:
+    dependencies:
+      chalk: 6.0.1
+      node-opcua-assert: 2.186.7
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-constants: 2.185.0
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-debug: 2.186.7
+      node-opcua-extension-object: 2.187.32
+      node-opcua-factory: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-pseudo-session: 2.187.35
+      node-opcua-schemas: 2.187.32
+      node-opcua-service-browse: 2.187.32
+      node-opcua-service-translate-browse-path: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-types: 2.187.32
+      node-opcua-utils: 2.187.28
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-client-proxy@2.187.35:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-constants: 2.185.0
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-debug: 2.186.7
+      node-opcua-nodeid: 2.187.32
+      node-opcua-pseudo-session: 2.187.35
+      node-opcua-service-browse: 2.187.32
+      node-opcua-service-call: 2.187.32
+      node-opcua-service-read: 2.187.32
+      node-opcua-service-subscription: 2.187.35
+      node-opcua-service-write: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-utils: 2.187.28
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-client@2.188.1(proper-lockfile@4.1.2):
+    dependencies:
+      '@ster5/global-mutex': 3.3.0(proper-lockfile@4.1.2)
+      chalk: 6.0.1
+      node-opcua-alarm-condition: 2.187.35
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-buffer-utils: 2.187.28
+      node-opcua-certificate-manager: 2.187.35(proper-lockfile@4.1.2)
+      node-opcua-client-dynamic-extension-object: 2.187.35
+      node-opcua-common: 2.187.32
+      node-opcua-constants: 2.185.0
+      node-opcua-crypto: 6.2.5
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-date-time: 2.187.28
+      node-opcua-debug: 2.186.7
+      node-opcua-extension-object: 2.187.32
+      node-opcua-hostname: 2.187.6
+      node-opcua-nodeid: 2.187.32
+      node-opcua-numeric-range: 2.187.32
+      node-opcua-object-registry: 2.186.7
+      node-opcua-pki: 7.1.6(proper-lockfile@4.1.2)
+      node-opcua-pseudo-session: 2.187.35
+      node-opcua-schemas: 2.187.32
+      node-opcua-secure-channel: 2.187.35
+      node-opcua-service-browse: 2.187.32
+      node-opcua-service-call: 2.187.32
+      node-opcua-service-discovery: 2.187.32
+      node-opcua-service-endpoints: 2.187.32
+      node-opcua-service-filter: 2.187.32
+      node-opcua-service-history: 2.187.32
+      node-opcua-service-query: 2.187.32
+      node-opcua-service-read: 2.187.32
+      node-opcua-service-register-node: 2.187.32
+      node-opcua-service-secure-channel: 2.187.32
+      node-opcua-service-session: 2.187.32
+      node-opcua-service-subscription: 2.187.35
+      node-opcua-service-translate-browse-path: 2.187.32
+      node-opcua-service-write: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-transport: 2.187.32
+      node-opcua-types: 2.187.32
+      node-opcua-utils: 2.187.28
+      node-opcua-variant: 2.187.32
+      thenify-ex: 4.4.0
+    transitivePeerDependencies:
+      - '@75lb/nature'
+      - node-opcua-crypto-web
+      - proper-lockfile
+
+  node-opcua-common@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-crypto: 6.2.5
+      node-opcua-status-code: 2.187.28
+      node-opcua-types: 2.187.32
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-constants@2.185.0: {}
+
+  node-opcua-crypto@6.2.5:
+    dependencies:
+      '@peculiar/asn1-cms': 2.11.0
+      '@peculiar/asn1-pfx': 2.11.0
+      '@peculiar/asn1-pkcs8': 2.11.0
+      '@peculiar/asn1-pkcs9': 2.11.0
+      '@peculiar/asn1-rsa': 2.11.0
+      '@peculiar/asn1-schema': 2.11.0
+      '@peculiar/asn1-x509': 2.11.0
+      '@peculiar/webcrypto': 1.7.2
+      '@peculiar/x509': 2.2.0
+      reflect-metadata: 0.2.2
+      sshpk: 1.18.0
+
+  node-opcua-data-access@2.187.32:
+    dependencies:
+      node-opcua-data-model: 2.187.32
+      node-opcua-types: 2.187.32
+
+  node-opcua-data-model@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-enum: 2.187.28
+      node-opcua-factory: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-status-code: 2.187.28
+
+  node-opcua-data-value@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-data-model: 2.187.32
+      node-opcua-date-time: 2.187.28
+      node-opcua-debug: 2.186.7
+      node-opcua-enum: 2.187.28
+      node-opcua-factory: 2.187.32
+      node-opcua-numeric-range: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-variant: 2.187.32
+
+  node-opcua-date-time@2.187.28:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-utils: 2.187.28
+
+  node-opcua-debug@2.186.7:
+    dependencies:
+      chalk: 6.0.1
+      hexy: 0.4.0
+      node-opcua-assert: 2.186.7
+
+  node-opcua-enum@2.187.28: {}
+
+  node-opcua-extension-object@2.187.32:
+    dependencies:
+      chalk: 6.0.1
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-debug: 2.186.7
+      node-opcua-factory: 2.187.32
+      node-opcua-nodeid: 2.187.32
+
+  node-opcua-factory@2.187.32:
+    dependencies:
+      chalk: 6.0.1
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-constants: 2.185.0
+      node-opcua-debug: 2.186.7
+      node-opcua-enum: 2.187.28
+      node-opcua-guid: 2.184.0
+      node-opcua-nodeid: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-utils: 2.187.28
+
+  node-opcua-guid@2.184.0: {}
+
+  node-opcua-hostname@2.187.6: {}
+
+  node-opcua-json@2.188.1:
+    dependencies:
+      node-opcua-basic-types: 2.187.32
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-date-time: 2.187.28
+      node-opcua-debug: 2.186.7
+      node-opcua-extension-object: 2.187.32
+      node-opcua-factory: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-numeric-range: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-types: 2.187.32
+      node-opcua-variant: 2.187.32
+
+  node-opcua-nodeid@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-constants: 2.185.0
+      node-opcua-guid: 2.184.0
+
+  node-opcua-nodeset-ua@2.187.32:
+    dependencies:
+      node-opcua-address-space-base: 2.187.32
+      node-opcua-basic-types: 2.187.32
+      node-opcua-data-access: 2.187.32
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-extension-object: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-nodesets@2.187.4: {}
+
+  node-opcua-numeric-range@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-factory: 2.187.32
+      node-opcua-status-code: 2.187.28
+
+  node-opcua-object-registry@2.186.7:
+    dependencies:
+      node-opcua-debug: 2.186.7
+
+  node-opcua-packet-analyzer@2.187.32:
+    dependencies:
+      chalk: 6.0.1
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-debug: 2.186.7
+      node-opcua-factory: 2.187.32
+      node-opcua-utils: 2.187.28
+
+  node-opcua-packet-assembler@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-debug: 2.186.7
+
+  node-opcua-pki@7.1.6(proper-lockfile@4.1.2):
+    dependencies:
+      '@ster5/global-mutex': 3.3.0(proper-lockfile@4.1.2)
+      byline: 5.0.0
+      chalk: 6.0.1
+      chokidar: 4.0.3
+      command-line-args: 6.0.2
+      command-line-usage: 7.0.4
+      node-opcua-crypto: 6.2.5
+      yauzl: 3.4.0
+    transitivePeerDependencies:
+      - '@75lb/nature'
+      - node-opcua-crypto-web
+      - proper-lockfile
+
+  node-opcua-pseudo-session@2.187.35:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-constants: 2.185.0
+      node-opcua-crypto: 6.2.5
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-debug: 2.186.7
+      node-opcua-nodeid: 2.187.32
+      node-opcua-service-browse: 2.187.32
+      node-opcua-service-call: 2.187.32
+      node-opcua-service-read: 2.187.32
+      node-opcua-service-subscription: 2.187.35
+      node-opcua-service-translate-browse-path: 2.187.32
+      node-opcua-service-write: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-types: 2.187.32
+      node-opcua-utils: 2.187.28
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-schemas@2.187.32:
+    dependencies:
+      chalk: 6.0.1
+      node-opcua-assert: 2.186.7
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-debug: 2.186.7
+      node-opcua-extension-object: 2.187.32
+      node-opcua-factory: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-variant: 2.187.32
+      node-opcua-xml2json: 2.187.28
+
+  node-opcua-secure-channel@2.187.35:
+    dependencies:
+      backoff: 2.5.0
+      chalk: 6.0.1
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-chunkmanager: 2.187.32
+      node-opcua-common: 2.187.32
+      node-opcua-crypto: 6.2.5
+      node-opcua-debug: 2.186.7
+      node-opcua-factory: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-object-registry: 2.186.7
+      node-opcua-packet-analyzer: 2.187.32
+      node-opcua-packet-assembler: 2.187.32
+      node-opcua-service-endpoints: 2.187.32
+      node-opcua-service-secure-channel: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-transport: 2.187.32
+      node-opcua-types: 2.187.32
+      node-opcua-utils: 2.187.28
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-server-discovery@2.188.1(proper-lockfile@4.1.2):
+    dependencies:
+      chalk: 6.0.1
+      env-paths: 4.0.0
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-certificate-manager: 2.187.35(proper-lockfile@4.1.2)
+      node-opcua-common: 2.187.32
+      node-opcua-crypto: 6.2.5
+      node-opcua-debug: 2.186.7
+      node-opcua-object-registry: 2.186.7
+      node-opcua-secure-channel: 2.187.35
+      node-opcua-server: 2.188.1(proper-lockfile@4.1.2)
+      node-opcua-service-discovery: 2.187.32
+      node-opcua-service-endpoints: 2.187.32
+      node-opcua-status-code: 2.187.28
+      sterfive-bonjour-service: 1.1.4
+      thenify-ex: 4.4.0
+    transitivePeerDependencies:
+      - '@75lb/nature'
+      - node-opcua-crypto-web
+      - proper-lockfile
+
+  node-opcua-server@2.188.1(proper-lockfile@4.1.2):
+    dependencies:
+      '@ster5/global-mutex': 3.3.0(proper-lockfile@4.1.2)
+      chalk: 6.0.1
+      dequeue: 1.0.5
+      lodash.partition: 4.6.0
+      lodash.sortby: 4.7.0
+      node-opcua-address-space: 2.188.1
+      node-opcua-address-space-base: 2.187.32
+      node-opcua-address-space-store: 2.187.32
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-certificate-manager: 2.187.35(proper-lockfile@4.1.2)
+      node-opcua-client: 2.188.1(proper-lockfile@4.1.2)
+      node-opcua-common: 2.187.32
+      node-opcua-constants: 2.185.0
+      node-opcua-crypto: 6.2.5
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-date-time: 2.187.28
+      node-opcua-debug: 2.186.7
+      node-opcua-extension-object: 2.187.32
+      node-opcua-factory: 2.187.32
+      node-opcua-hostname: 2.187.6
+      node-opcua-nodeid: 2.187.32
+      node-opcua-nodesets: 2.187.4
+      node-opcua-numeric-range: 2.187.32
+      node-opcua-object-registry: 2.186.7
+      node-opcua-pki: 7.1.6(proper-lockfile@4.1.2)
+      node-opcua-secure-channel: 2.187.35
+      node-opcua-service-browse: 2.187.32
+      node-opcua-service-call: 2.187.32
+      node-opcua-service-discovery: 2.187.32
+      node-opcua-service-endpoints: 2.187.32
+      node-opcua-service-filter: 2.187.32
+      node-opcua-service-history: 2.187.32
+      node-opcua-service-node-management: 2.187.32
+      node-opcua-service-query: 2.187.32
+      node-opcua-service-read: 2.187.32
+      node-opcua-service-register-node: 2.187.32
+      node-opcua-service-secure-channel: 2.187.32
+      node-opcua-service-session: 2.187.32
+      node-opcua-service-subscription: 2.187.35
+      node-opcua-service-translate-browse-path: 2.187.32
+      node-opcua-service-write: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-transport: 2.187.32
+      node-opcua-types: 2.187.32
+      node-opcua-uanodeset-json: 2.188.1
+      node-opcua-utils: 2.187.28
+      node-opcua-variant: 2.187.32
+      thenify-ex: 4.4.0
+    transitivePeerDependencies:
+      - '@75lb/nature'
+      - node-opcua-crypto-web
+      - proper-lockfile
+
+  node-opcua-service-browse@2.187.32:
+    dependencies:
+      node-opcua-data-model: 2.187.32
+      node-opcua-types: 2.187.32
+
+  node-opcua-service-call@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-nodeid: 2.187.32
+      node-opcua-types: 2.187.32
+      node-opcua-variant: 2.187.32
+
+  node-opcua-service-discovery@2.187.32:
+    dependencies:
+      chalk: 6.0.1
+      node-opcua-assert: 2.186.7
+      node-opcua-debug: 2.186.7
+      node-opcua-object-registry: 2.186.7
+      node-opcua-types: 2.187.32
+      sterfive-bonjour-service: 1.1.4
+
+  node-opcua-service-endpoints@2.187.32:
+    dependencies:
+      node-opcua-types: 2.187.32
+
+  node-opcua-service-filter@2.187.32:
+    dependencies:
+      node-opcua-address-space-base: 2.187.32
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-constants: 2.185.0
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-debug: 2.186.7
+      node-opcua-extension-object: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-service-translate-browse-path: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-types: 2.187.32
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-service-history@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-data-value: 2.187.32
+      node-opcua-types: 2.187.32
+
+  node-opcua-service-node-management@2.187.32:
+    dependencies:
+      node-opcua-types: 2.187.32
+
+  node-opcua-service-query@2.187.32:
+    dependencies:
+      node-opcua-types: 2.187.32
+
+  node-opcua-service-read@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-service-secure-channel: 2.187.32
+      node-opcua-types: 2.187.32
+
+  node-opcua-service-register-node@2.187.32:
+    dependencies:
+      node-opcua-types: 2.187.32
+
+  node-opcua-service-secure-channel@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-factory: 2.187.32
+      node-opcua-types: 2.187.32
+
+  node-opcua-service-session@2.187.32:
+    dependencies:
+      node-opcua-factory: 2.187.32
+      node-opcua-types: 2.187.32
+
+  node-opcua-service-subscription@2.187.35:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-types: 2.187.32
+      node-opcua-variant: 2.187.32
+
+  node-opcua-service-translate-browse-path@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-constants: 2.185.0
+      node-opcua-data-model: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-types: 2.187.32
+
+  node-opcua-service-write@2.187.32:
+    dependencies:
+      node-opcua-types: 2.187.32
+
+  node-opcua-status-code@2.187.28:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-binary-stream: 2.187.28
+
+  node-opcua-transport@2.187.32:
+    dependencies:
+      chalk: 6.0.1
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-buffer-utils: 2.187.28
+      node-opcua-chunkmanager: 2.187.32
+      node-opcua-debug: 2.186.7
+      node-opcua-factory: 2.187.32
+      node-opcua-object-registry: 2.186.7
+      node-opcua-packet-assembler: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-utils: 2.187.28
+
+  node-opcua-types@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-enum: 2.187.28
+      node-opcua-extension-object: 2.187.32
+      node-opcua-factory: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-numeric-range: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-variant: 2.187.32
+
+  node-opcua-uanodeset-json@2.188.1:
+    dependencies:
+      node-opcua-address-space: 2.188.1
+      node-opcua-basic-types: 2.187.32
+      node-opcua-data-model: 2.187.32
+      node-opcua-date-time: 2.187.28
+      node-opcua-extension-object: 2.187.32
+      node-opcua-factory: 2.187.32
+      node-opcua-json: 2.188.1
+      node-opcua-nodeid: 2.187.32
+      node-opcua-utils: 2.187.28
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - node-opcua-crypto-web
+
+  node-opcua-utils@2.187.28:
+    dependencies:
+      node-opcua-assert: 2.186.7
+
+  node-opcua-variant@2.187.32:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-data-model: 2.187.32
+      node-opcua-debug: 2.186.7
+      node-opcua-enum: 2.187.28
+      node-opcua-extension-object: 2.187.32
+      node-opcua-factory: 2.187.32
+      node-opcua-nodeid: 2.187.32
+      node-opcua-utils: 2.187.28
+
+  node-opcua-vendor-diagnostic@2.188.1(proper-lockfile@4.1.2):
+    dependencies:
+      humanize: 0.0.9
+      node-opcua-address-space: 2.188.1
+      node-opcua-assert: 2.186.7
+      node-opcua-constants: 2.185.0
+      node-opcua-debug: 2.186.7
+      node-opcua-server: 2.188.1(proper-lockfile@4.1.2)
+      node-opcua-status-code: 2.187.28
+      node-opcua-variant: 2.187.32
+    transitivePeerDependencies:
+      - '@75lb/nature'
+      - node-opcua-crypto-web
+      - proper-lockfile
+
+  node-opcua-xml2json@2.187.28:
+    dependencies:
+      node-opcua-assert: 2.186.7
+      node-opcua-utils: 2.187.28
+      xml-writer: 1.7.0
+
+  node-opcua@2.188.1(proper-lockfile@4.1.2):
+    dependencies:
+      '@types/semver': 7.8.0
+      chalk: 6.0.1
+      node-opcua-address-space: 2.188.1
+      node-opcua-address-space-for-conformance-testing: 2.188.1
+      node-opcua-aggregates: 2.188.1(proper-lockfile@4.1.2)
+      node-opcua-assert: 2.186.7
+      node-opcua-basic-types: 2.187.32
+      node-opcua-binary-stream: 2.187.28
+      node-opcua-certificate-manager: 2.187.35(proper-lockfile@4.1.2)
+      node-opcua-client: 2.188.1(proper-lockfile@4.1.2)
+      node-opcua-client-proxy: 2.187.35
+      node-opcua-common: 2.187.32
+      node-opcua-constants: 2.185.0
+      node-opcua-crypto: 6.2.5
+      node-opcua-data-access: 2.187.32
+      node-opcua-data-model: 2.187.32
+      node-opcua-data-value: 2.187.32
+      node-opcua-debug: 2.186.7
+      node-opcua-enum: 2.187.28
+      node-opcua-factory: 2.187.32
+      node-opcua-hostname: 2.187.6
+      node-opcua-nodeid: 2.187.32
+      node-opcua-nodesets: 2.187.4
+      node-opcua-numeric-range: 2.187.32
+      node-opcua-packet-analyzer: 2.187.32
+      node-opcua-secure-channel: 2.187.35
+      node-opcua-server: 2.188.1(proper-lockfile@4.1.2)
+      node-opcua-server-discovery: 2.188.1(proper-lockfile@4.1.2)
+      node-opcua-service-browse: 2.187.32
+      node-opcua-service-call: 2.187.32
+      node-opcua-service-discovery: 2.187.32
+      node-opcua-service-endpoints: 2.187.32
+      node-opcua-service-filter: 2.187.32
+      node-opcua-service-history: 2.187.32
+      node-opcua-service-node-management: 2.187.32
+      node-opcua-service-query: 2.187.32
+      node-opcua-service-read: 2.187.32
+      node-opcua-service-register-node: 2.187.32
+      node-opcua-service-secure-channel: 2.187.32
+      node-opcua-service-session: 2.187.32
+      node-opcua-service-subscription: 2.187.35
+      node-opcua-service-translate-browse-path: 2.187.32
+      node-opcua-service-write: 2.187.32
+      node-opcua-status-code: 2.187.28
+      node-opcua-transport: 2.187.32
+      node-opcua-types: 2.187.32
+      node-opcua-utils: 2.187.28
+      node-opcua-variant: 2.187.32
+      node-opcua-vendor-diagnostic: 2.188.1(proper-lockfile@4.1.2)
+      semver: 7.8.6
+    transitivePeerDependencies:
+      - '@75lb/nature'
+      - node-opcua-crypto-web
+      - proper-lockfile
+
   node-releases@2.0.59: {}
 
   normalize-path@2.1.1:
@@ -20673,6 +22497,8 @@ snapshots:
   path-type@4.0.0: {}
 
   pathe@2.0.3: {}
+
+  pend@1.2.0: {}
 
   perfect-debounce@2.1.0: {}
 
@@ -21195,6 +23021,8 @@ snapshots:
 
   potpack@1.0.2: {}
 
+  precond@0.2.3: {}
+
   prelude-ls@1.2.1: {}
 
   prettier@3.9.6: {}
@@ -21392,6 +23220,8 @@ snapshots:
     dependencies:
       picomatch: 2.3.2
 
+  readdirp@4.1.2: {}
+
   readdirp@5.1.1: {}
 
   rechoir@0.8.0:
@@ -21547,6 +23377,8 @@ snapshots:
   semver@6.3.1: {}
 
   semver@7.8.5: {}
+
+  semver@7.8.6: {}
 
   send@0.19.2(supports-color@10.2.2):
     dependencies:
@@ -21763,6 +23595,18 @@ snapshots:
 
   sql-escaper@1.5.2: {}
 
+  sshpk@1.18.0:
+    dependencies:
+      asn1: 0.2.6
+      assert-plus: 1.0.0
+      bcrypt-pbkdf: 1.0.2
+      dashdash: 1.14.1
+      ecc-jsbn: 0.1.2
+      getpass: 0.1.7
+      jsbn: 0.1.1
+      safer-buffer: 2.1.2
+      tweetnacl: 0.14.5
+
   stable-hash-x@0.2.0: {}
 
   stack-trace@0.0.10: {}
@@ -21781,6 +23625,14 @@ snapshots:
   std-env@3.10.0: {}
 
   std-env@4.3.0: {}
+
+  sterfive-bonjour-service@1.1.4:
+    dependencies:
+      '@types/multicast-dns': 7.2.4
+      array-flatten: 2.1.2
+      dns-equal: 1.0.0
+      fast-deep-equal: 3.1.3
+      multicast-dns: 7.2.5
 
   string-env-interpolation@1.0.1: {}
 
@@ -21859,6 +23711,11 @@ snapshots:
       timeout-signal: 2.0.0
       whatwg-mimetype: 5.0.0
 
+  table-layout@4.1.1:
+    dependencies:
+      array-back: 6.2.3
+      wordwrapjs: 5.1.1
+
   tapable@2.3.3: {}
 
   terser@5.51.2:
@@ -21869,6 +23726,8 @@ snapshots:
       source-map-support: 0.5.21
 
   text-hex@1.0.0: {}
+
+  thenify-ex@4.4.0: {}
 
   thingies@2.6.1(tslib@2.9.1):
     dependencies:
@@ -22017,6 +23876,8 @@ snapshots:
       '@turbo/windows-64': 2.11.9
       '@turbo/windows-arm64': 2.11.9
 
+  tweetnacl@0.14.5: {}
+
   type-check@0.4.0:
     dependencies:
       prelude-ls: 1.2.1
@@ -22072,6 +23933,8 @@ snapshots:
       '@typescript/typescript-sunos-x64': 7.0.2
       '@typescript/typescript-win32-arm64': 7.0.2
       '@typescript/typescript-win32-x64': 7.0.2
+
+  typical@7.3.0: {}
 
   uc.micro@2.1.0: {}
 
@@ -22222,6 +24085,14 @@ snapshots:
       minimalistic-assert: 1.0.1
 
   web-streams-polyfill@3.3.3: {}
+
+  webcrypto-core@1.9.2:
+    dependencies:
+      '@peculiar/asn1-schema': 2.11.0
+      '@peculiar/json-schema': 1.1.12
+      '@peculiar/utils': 2.0.3
+      asn1js: 3.1.0
+      tslib: 2.9.1
 
   webgl-constants@1.1.1: {}
 
@@ -22399,6 +24270,8 @@ snapshots:
 
   word-wrap@1.2.5: {}
 
+  wordwrapjs@5.1.1: {}
+
   worker-factory@7.0.51:
     dependencies:
       '@babel/runtime': 7.29.10
@@ -22474,6 +24347,8 @@ snapshots:
 
   xml-name-validator@5.0.0: {}
 
+  xml-writer@1.7.0: {}
+
   xmlchars@2.2.0: {}
 
   xtend@4.0.2: {}
@@ -22505,6 +24380,10 @@ snapshots:
       string-width: 8.3.0
       y18n: 5.0.8
       yargs-parser: 22.0.0
+
+  yauzl@3.4.0:
+    dependencies:
+      pend: 1.2.0
 
   yocto-queue@0.1.0: {}
 

@@ -96,13 +96,22 @@ If you don't have git installed, you can download the repository as a [zip file]
 
 For the next steps, make sure you are in the root folder of the repository.
 
-### 2. Start the servers using Docker
+### 2. Start the servers
+
+#### using Docker
 
 Open your terminal application from the root of the repository folder and execute:
 
 ```shell
 docker compose up --build
 ```
+
+#### using VS Code Tasks
+
+In VS Code, press Ctrl+Shift+P, search for and choose "Tasks: Run Task", and choose "Start all servers".  
+It will start all the servers in parallel split terminals in VS Code.
+
+#### Environment variables for ports and other settings
 
 Refer to the below sections for more details on ports and environment variables.
 

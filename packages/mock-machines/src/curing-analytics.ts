@@ -77,6 +77,7 @@ export function processCuringSnapshot(
   return {
     machineId,
     timestamp: new Date().toISOString(),
+    ...snapshot,
     cycleTimeMs: Math.round(snapshot.cycleTimeSeconds * 1000),
     cycleTimeVariationPercent: Number(cycleTimeVariationPercent.toFixed(1)),
     alert,

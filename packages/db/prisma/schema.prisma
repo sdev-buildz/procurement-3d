@@ -273,6 +273,18 @@ model CuringTelemetry {
   id              Int            @id @default(autoincrement())
   
   machineId  String
+  cycleTimeSeconds  Decimal
+  cycleCount  Int
+  cycleActive  Boolean
+  mouldTopTemperatureC  Decimal
+  mouldBottomTemperatureC  Decimal
+  bladderTemperatureC  Decimal
+  steamPressureBar  Decimal
+  bladderPressureBar  Decimal
+  hydraulicOilTemperatureC  Decimal
+  clampForceKn  Decimal
+  doorInterlockClosed  Boolean
+  alarmCode  String
   cycleTimeMs  Int
   cycleTimeVariationPercent  Decimal
   alert  String

@@ -100,13 +100,32 @@ func insertTelemetry(ctx context.Context, pool *pgxpool.Pool, payload []byte) er
 	defer cancel()
 	_, err := pool.Exec(writeCtx, `
 		INSERT INTO "karan-cloudworx"."CuringTelemetry" (
-			"timestamp", "machineId", "cycleTimeMs", "cycleTimeVariationPercent",
-			"alert", "rootCause", "oeePercent", "machineHealthPercent", "temperatureC",
-			"pressureBar", "packetLossPercent", "connectionState"
-		) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+			"timestamp", "machineId", "cycleTimeSeconds", "cycleCount", "cycleActive",
+			"mouldTopTemperatureC", "mouldBottomTemperatureC", "bladderTemperatureC",
+			"steamPressureBar", "bladderPressureBar", "hydraulicOilTemperatureC",
+			"clampForceKn", "doorInterlockClosed", "alarmCode", "cycleTimeMs",
+			"cycleTimeVariationPercent", "alert", "rootCause", "oeePercent",
+			"machineHealthPercent", "temperatureC", "pressureBar", "packetLossPercent",
+			"connectionState"
+		) VALUES (
+			$1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
+			$13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24
+		)
 	`,
 		telemetry.Timestamp,
 		telemetry.MachineID,
+		telemetry.CycleTimeSeconds,
+		telemetry.CycleCount,
+		telemetry.CycleActive,
+		telemetry.MouldTopTemperatureC,
+		telemetry.MouldBottomTemperatureC,
+		telemetry.BladderTemperatureC,
+		telemetry.SteamPressureBar,
+		telemetry.BladderPressureBar,
+		telemetry.HydraulicOilTemperatureC,
+		telemetry.ClampForceKn,
+		telemetry.DoorInterlockClosed,
+		telemetry.AlarmCode,
 		telemetry.CycleTimeMs,
 		telemetry.CycleTimeVariationPercent,
 		telemetry.Alert,

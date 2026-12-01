@@ -227,6 +227,34 @@ function nextSnapshot(
 }
 
 /**
+ * Returns a function that can be used to start and stop a PLC tag stream from sensors and PLCs.
+ * Can be used as input to OPC UA server.
+ * Can be used as mock when OPC UA servers cannot be started.
+ */
+const newSnapshotView = () => {
+  let tick = 0
+  const snapshot = initialSnapshot()
+
+  let timer: NodeJS.Timeout
+  let stopped = false
+
+  return {
+    getSnapshot: () => snapshot,
+    startTimer: (intervalMs = 1000) => {
+      timer = setInterval(() => {
+        tick += 1
+        Object.assign(snapshot, nextSnapshot(snapshot, tick))
+      }, intervalMs)
+    },
+    stopTimer: () => {
+      if (stopped) return
+      stopped = true
+      if (timer) clearInterval(timer)
+    },
+  }
+}
+
+/**
  * Starts a simulated tyre-curing PLC and its OPC UA endpoint.
  * The server exposes its PLC tags beneath the `CURING-01` object and updates
  * their values at the configured interval.
@@ -278,7 +306,7 @@ export async function startMockCuringOpcUaServer({
     }),
   }
 
-  const snapshot = initialSnapshot()
+  const snapshotView = newSnapshotView()
   const nodeIds = {} as Record<CuringPlcTag, string>
   for (const tag of tagDefinitions) {
     const node = namespace.addVariable({
@@ -291,7 +319,7 @@ export async function startMockCuringOpcUaServer({
         get: () =>
           new Variant({
             dataType: tag.dataType,
-            value: snapshot[tag.name],
+            value: snapshotView.getSnapshot()[tag.name],
           }),
       },
     })
@@ -299,11 +327,6 @@ export async function startMockCuringOpcUaServer({
   }
 
   await server.start()
-  let tick = 0
-  const timer = setInterval(() => {
-    tick += 1
-    Object.assign(snapshot, nextSnapshot(snapshot, tick))
-  }, intervalMs)
   let stopped = false
 
   return {
@@ -312,7 +335,7 @@ export async function startMockCuringOpcUaServer({
     stop: async () => {
       if (stopped) return
       stopped = true
-      clearInterval(timer)
+      snapshotView.stopTimer()
       await server.shutdown()
     },
   }

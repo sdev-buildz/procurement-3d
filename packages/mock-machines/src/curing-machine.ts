@@ -8,6 +8,18 @@
 export type CuringTelemetry = {
   machineId: string
   timestamp: string
+  cycleTimeSeconds: number
+  cycleCount: number
+  cycleActive: boolean
+  mouldTopTemperatureC: number
+  mouldBottomTemperatureC: number
+  bladderTemperatureC: number
+  steamPressureBar: number
+  bladderPressureBar: number
+  hydraulicOilTemperatureC: number
+  clampForceKn: number
+  doorInterlockClosed: boolean
+  alarmCode: string
   cycleTimeMs: number
   cycleTimeVariationPercent: number
   alert: string
@@ -43,8 +55,11 @@ export async function* mockCuringMachine({
   signal,
 }: CuringMachineOptions = {}): AsyncGenerator<CuringTelemetry> {
   let cycleTimeMs = 420_000
+  let cycleCount = 0
   let temperatureC = 171
   let pressureBar = 18.2
+  let hydraulicOilTemperatureC = 48
+  let clampForceKn = 920
   let packetLossPercent = 0.4
   let tick = 0
 
@@ -56,6 +71,9 @@ export async function* mockCuringMachine({
     cycleTimeMs += (Math.random() - 0.48) * 4_500
     temperatureC += (Math.random() - 0.5) * 1.2
     pressureBar += (Math.random() - 0.5) * 0.22
+    hydraulicOilTemperatureC += (Math.random() - 0.5) * 0.5
+    clampForceKn += (Math.random() - 0.5) * 8
+    if (tick % 28 === 0) cycleCount += 1
 
     const lossEvent = Math.random() < packetLossChance
     packetLossPercent = lossEvent
@@ -92,6 +110,18 @@ export async function* mockCuringMachine({
     yield {
       machineId,
       timestamp: new Date().toISOString(),
+      cycleTimeSeconds: Number((cycleTimeMs / 1000).toFixed(3)),
+      cycleCount,
+      cycleActive: tick % 24 < 20,
+      mouldTopTemperatureC: Number(temperatureC.toFixed(1)),
+      mouldBottomTemperatureC: Number(temperatureC.toFixed(1)),
+      bladderTemperatureC: Number(temperatureC.toFixed(1)),
+      steamPressureBar: Number(pressureBar.toFixed(2)),
+      bladderPressureBar: Number(pressureBar.toFixed(2)),
+      hydraulicOilTemperatureC: Number(hydraulicOilTemperatureC.toFixed(1)),
+      clampForceKn: Number(clampForceKn.toFixed(1)),
+      doorInterlockClosed: true,
+      alarmCode: overPressure ? 'PRESSURE_DEVIATION' : 'NORMAL',
       cycleTimeMs: Math.round(cycleTimeMs),
       cycleTimeVariationPercent: Number(
         (highVariation

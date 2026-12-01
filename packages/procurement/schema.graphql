@@ -48,16 +48,28 @@ enum ComplianceStatus {
 }
 
 type CuringTelemetry {
+  alarmCode: String
   alert: String
+  bladderPressureBar: Float
+  bladderTemperatureC: Float
+  clampForceKn: Float
   connectionState: String
+  cycleActive: Boolean
+  cycleCount: Int
   cycleTimeMs: Int
+  cycleTimeSeconds: Float
   cycleTimeVariationPercent: Float
+  doorInterlockClosed: Boolean
+  hydraulicOilTemperatureC: Float
   machineHealthPercent: Float
   machineId: String
+  mouldBottomTemperatureC: Float
+  mouldTopTemperatureC: Float
   oeePercent: Float
   packetLossPercent: Float
   pressureBar: Float
   rootCause: String
+  steamPressureBar: Float
   temperatureC: Float
   timestamp: String
 }

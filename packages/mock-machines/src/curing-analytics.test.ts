@@ -24,6 +24,18 @@ describe('processCuringSnapshot', () => {
 
     expect(telemetry).toMatchObject({
       machineId: 'CURING-02',
+      cycleTimeSeconds: 420,
+      cycleCount: 24,
+      cycleActive: true,
+      mouldTopTemperatureC: 171,
+      mouldBottomTemperatureC: 170,
+      bladderTemperatureC: 169,
+      steamPressureBar: 18.2,
+      bladderPressureBar: 18,
+      hydraulicOilTemperatureC: 48,
+      clampForceKn: 920,
+      doorInterlockClosed: true,
+      alarmCode: 'NORMAL',
       cycleTimeMs: 420_000,
       cycleTimeVariationPercent: 0,
       alert: 'Normal',

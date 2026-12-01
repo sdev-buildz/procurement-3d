@@ -1,3 +1,4 @@
+/* eslint-disable tsdoc/syntax */
 /**
  * A mock curing machine.
  * Yields mock telemetry for the digital twin.

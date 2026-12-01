@@ -3,9 +3,25 @@ import { useSubscription } from '@apollo/client/react'
 import { useEffect, useState } from 'react'
 import type { LayoutItem } from '../../items'
 
-type CuringTelemetry = {
+/**
+ * Telemetry data from the tyre curing machine.
+ */
+export type CuringTelemetry = {
   machineId: string
   timestamp: string
+  cycleTimeSeconds?: number
+  cycleCount?: number
+  cycleActive?: boolean
+  mouldTopTemperatureC?: number
+  mouldBottomTemperatureC?: number
+  bladderTemperatureC?: number
+  steamPressureBar?: number
+  bladderPressureBar?: number
+  hydraulicOilTemperatureC?: number
+  clampForceKn?: number
+  doorInterlockClosed?: boolean
+  alarmCode?: string
+  packetLossPercent: number
   cycleTimeMs: number
   cycleTimeVariationPercent: number
   alert: string
@@ -14,7 +30,6 @@ type CuringTelemetry = {
   machineHealthPercent: number
   temperatureC: number
   pressureBar: number
-  packetLossPercent: number
   connectionState: 'connected' | 'degraded' | 'reconnecting'
 }
 
@@ -28,6 +43,30 @@ function isCuringTelemetry(value: unknown): value is CuringTelemetry {
     typeof telemetry.machineId === 'string' &&
     typeof telemetry.timestamp === 'string' &&
     Number.isFinite(Date.parse(telemetry.timestamp)) &&
+    (telemetry.cycleTimeSeconds === undefined ||
+      typeof telemetry.cycleTimeSeconds === 'number') &&
+    (telemetry.cycleCount === undefined ||
+      typeof telemetry.cycleCount === 'number') &&
+    (telemetry.cycleActive === undefined ||
+      typeof telemetry.cycleActive === 'boolean') &&
+    (telemetry.mouldTopTemperatureC === undefined ||
+      typeof telemetry.mouldTopTemperatureC === 'number') &&
+    (telemetry.mouldBottomTemperatureC === undefined ||
+      typeof telemetry.mouldBottomTemperatureC === 'number') &&
+    (telemetry.bladderTemperatureC === undefined ||
+      typeof telemetry.bladderTemperatureC === 'number') &&
+    (telemetry.steamPressureBar === undefined ||
+      typeof telemetry.steamPressureBar === 'number') &&
+    (telemetry.bladderPressureBar === undefined ||
+      typeof telemetry.bladderPressureBar === 'number') &&
+    (telemetry.hydraulicOilTemperatureC === undefined ||
+      typeof telemetry.hydraulicOilTemperatureC === 'number') &&
+    (telemetry.clampForceKn === undefined ||
+      typeof telemetry.clampForceKn === 'number') &&
+    (telemetry.doorInterlockClosed === undefined ||
+      typeof telemetry.doorInterlockClosed === 'boolean') &&
+    (telemetry.alarmCode === undefined ||
+      typeof telemetry.alarmCode === 'string') &&
     typeof telemetry.cycleTimeMs === 'number' &&
     typeof telemetry.cycleTimeVariationPercent === 'number' &&
     typeof telemetry.alert === 'string' &&
@@ -62,6 +101,19 @@ function readCuringTelemetryHistory(): CuringTelemetry[] {
 const defaultCuringTelemetry: CuringTelemetry = {
   machineId: 'CURING-01',
   timestamp: new Date().toISOString(),
+  cycleTimeSeconds: 420,
+  cycleCount: 0,
+  cycleActive: true,
+  mouldTopTemperatureC: 171,
+  mouldBottomTemperatureC: 170.5,
+  bladderTemperatureC: 169,
+  steamPressureBar: 18.2,
+  bladderPressureBar: 18,
+  hydraulicOilTemperatureC: 48,
+  clampForceKn: 920,
+  doorInterlockClosed: true,
+  alarmCode: 'NORMAL',
+  packetLossPercent: 0.4,
   cycleTimeMs: 420000,
   cycleTimeVariationPercent: 1.8,
   alert: 'Normal',
@@ -70,7 +122,6 @@ const defaultCuringTelemetry: CuringTelemetry = {
   machineHealthPercent: 96.4,
   temperatureC: 171,
   pressureBar: 18.2,
-  packetLossPercent: 0.4,
   connectionState: 'connected',
 }
 
@@ -79,6 +130,18 @@ const curingTelemetrySubscription = gql`
     curingTelemetry {
       machineId
       timestamp
+      cycleTimeSeconds
+      cycleCount
+      cycleActive
+      mouldTopTemperatureC
+      mouldBottomTemperatureC
+      bladderTemperatureC
+      steamPressureBar
+      bladderPressureBar
+      hydraulicOilTemperatureC
+      clampForceKn
+      doorInterlockClosed
+      alarmCode
       cycleTimeMs
       cycleTimeVariationPercent
       alert
@@ -98,8 +161,10 @@ const curingTelemetrySubscription = gql`
  */
 export const TyreCuringTelemetry = ({
   itemsDisplayed: items,
+  onTelemetryChange,
 }: {
   itemsDisplayed: LayoutItem[]
+  onTelemetryChange?: (telemetry: CuringTelemetry) => void
 }) => {
   const curingItems = items.filter((item) => item.item.name === 'tyreCuring')
   const [telemetryHistory, setTelemetryHistory] = useState(
@@ -117,6 +182,11 @@ export const TyreCuringTelemetry = ({
       ? latestTelemetry
       : (telemetryHistory[replayIndex] ?? latestTelemetry)
   const telemetry = selectedTelemetry
+
+  // Keep the 3D part tooltips on the same live or replayed snapshot as this panel.
+  useEffect(() => {
+    onTelemetryChange?.(telemetry)
+  }, [onTelemetryChange, telemetry])
 
   useEffect(() => {
     const received = curingData?.curingTelemetry

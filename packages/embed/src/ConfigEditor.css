@@ -733,6 +733,44 @@
   pointer-events: none;
 }
 
+.ce-plc-tag-anchor {
+  pointer-events: none;
+}
+
+.ce-plc-tag-tooltip {
+  display: grid;
+  min-width: 220px;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid rgb(105 215 189 / 55%);
+  border-radius: 7px;
+  background: rgb(16 24 32 / 96%);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+  color: #dfe8ec;
+  font:
+    10px/1.35 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  white-space: nowrap;
+}
+
+.ce-plc-tag-tooltip > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ce-plc-tag-tooltip span {
+  color: #91a1ac;
+}
+
+.ce-plc-tag-tooltip strong {
+  color: #69d7bd;
+  font-weight: 600;
+}
+
 .ce-curing-metrics header,
 .ce-curing-metrics header > div {
   display: flex;

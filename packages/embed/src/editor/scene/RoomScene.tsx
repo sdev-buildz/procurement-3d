@@ -8,6 +8,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type ComponentProps,
 } from 'react'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
@@ -20,7 +21,10 @@ import { NestedInstances } from './model-wrappers/NestedInstances'
 import { InstancedEquipmentModels } from './primitives-dev/InstancedEquipmentModels'
 import { RoomBounds } from './RoomBounds'
 import { SceneItemLabels } from './SceneItemLabels'
-import { TyreCuringTelemetry } from './tyre-curing/TyreCuringTelemetry'
+import {
+  TyreCuringTelemetry,
+  type CuringTelemetry,
+} from './tyre-curing/TyreCuringTelemetry'
 
 type RoomSceneProps = {
   /** Current room equipment. */
@@ -86,6 +90,8 @@ export function RoomScene({
 }: RoomSceneProps) {
   const controlsRef = useRef<OrbitControls | null>(null)
   const statsParentRef = useRef<HTMLDivElement>(null)
+  const [curingTelemetry, setCuringTelemetry] =
+    useState<CuringTelemetry | null>(null)
   const violationIds = useMemo(
     () =>
       new Set(violations.flatMap(({ first, second }) => [first.id, second.id])),
@@ -203,6 +209,7 @@ export function RoomScene({
               item={item}
               selected={selectedIds.has(item.id)}
               violation={violationIds.has(item.id)}
+              curingTelemetry={curingTelemetry}
               onPointerDown={(event) => handleItemDown(item, event)}
               onPointerMove={(event) => handleItemMove(item, event)}
               onPointerUp={handleItemUp}
@@ -246,7 +253,10 @@ export function RoomScene({
             />
           ))}
         </Canvas>
-        <TyreCuringTelemetry itemsDisplayed={items} />
+        <TyreCuringTelemetry
+          itemsDisplayed={items}
+          onTelemetryChange={setCuringTelemetry}
+        />
       </div>
     </>
   )

@@ -2,6 +2,7 @@ import type { ThreeEvent } from '@react-three/fiber'
 import type { MeshLambertMaterialParameters } from 'three'
 import type { LayoutItem } from '../../items'
 import { getEquipment } from '../../items'
+import type { CuringTelemetry } from '../tyre-curing/TyreCuringTelemetry'
 import { EquipmentMeshes } from '../primitives-dev/EquipmentMeshes'
 
 /** Renders one equipment item with its selection and violation indicators. */
@@ -9,6 +10,7 @@ export function EquipmentModel({
   item,
   selected,
   violation,
+  curingTelemetry,
   ghost = false,
   onPointerDown,
   onPointerMove,
@@ -18,6 +20,7 @@ export function EquipmentModel({
   item: LayoutItem
   selected: boolean
   violation: boolean
+  curingTelemetry?: CuringTelemetry | null
   ghost?: boolean
   onPointerDown?: (event: ThreeEvent<PointerEvent>) => void
   onPointerMove?: (event: ThreeEvent<PointerEvent>) => void
@@ -108,6 +111,7 @@ export function EquipmentModel({
         item={item}
         ghost={ghost}
         materialProps={materialProps}
+        {...(curingTelemetry !== undefined ? { curingTelemetry } : {})}
       />
     </group>
   )

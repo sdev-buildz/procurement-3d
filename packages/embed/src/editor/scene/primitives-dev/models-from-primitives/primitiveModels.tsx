@@ -10,6 +10,7 @@ export const PrimitiveModel = ({
   item,
   ghost,
   materialProps,
+  curingTelemetry,
 }: ComponentProps<typeof EquipmentMeshes>) => {
   const equipment = item.item
   const modelUrl = equipment.models[0]?.url ?? ''
@@ -23,7 +24,13 @@ export const PrimitiveModel = ({
   }
   if (equipment.name === 'tyreCuring') {
     return (
-      <TyreCuringModel equipment={equipment} materialProps={materialProps} />
+      <TyreCuringModel
+        equipment={equipment}
+        materialProps={materialProps}
+        {...(curingTelemetry !== undefined
+          ? { telemetry: curingTelemetry }
+          : {})}
+      />
     )
   }
   return <PanelModel equipment={equipment} materialProps={materialProps} />

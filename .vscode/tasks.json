@@ -1,0 +1,122 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "start Node.js API server",
+      "type": "shell",
+      "command": "pnpm run start-server",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "servers"
+      },
+      "isBackground": false
+    },
+    {
+      "label": "start React client",
+      "type": "shell",
+      "command": "pnpm run start-react:watch",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "servers"
+      },
+      "isBackground": false
+    },
+    {
+      "label": "start micro-app",
+      "type": "shell",
+      "command": "pnpm run start-embed:watch",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "servers"
+      },
+      "isBackground": false
+    },
+    {
+      "label": "start docker daemon",
+      "type": "shell",
+      "command": "docker desktop start",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "servers"
+      },
+      "isBackground": false
+    },
+    {
+      "label": "start postgres docker comtainer",
+      "type": "shell",
+      "command": "docker compose up postgres",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "new",
+        "group": "servers"
+      },
+      "isBackground": false,
+      "dependsOn": ["start docker daemon"]
+    },
+    {
+      "label": "start mqtt broker - mosquitto docker container",
+      "type": "shell",
+      "command": "pnpm run start-mqtt-broker",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "servers"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": {
+          "regexp": "^(?!)",
+          "file": 1,
+          "message": 2
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": ".*Opening ipv4 listen socket on port*"
+        }
+      },
+      "dependsOn": ["start docker daemon"]
+    },
+    {
+      "label": "start go injestion server for mqtt",
+      "type": "shell",
+      "command": "pnpm run start-mqtt-injestion",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "servers"
+      },
+      "isBackground": false,
+      "dependsOn": ["start mqtt broker - mosquitto docker container"]
+    },
+    {
+      "label": "start machines with OPC UA",
+      "type": "shell",
+      "command": "pnpm run start-machines",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "group": "servers"
+      },
+      "isBackground": false,
+      "dependsOn": ["start mqtt broker - mosquitto docker container"]
+    },
+    {
+      "label": "Start all servers",
+      "dependsOn": [
+        "start Node.js API server",
+        "start React client",
+        "start micro-app",
+        "start postgres docker comtainer",
+        "start mqtt broker - mosquitto docker container",
+        "start go injestion server for mqtt",
+        "start machines with OPC UA"
+      ]
+    }
+  ]
+}

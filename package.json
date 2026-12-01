@@ -6,8 +6,8 @@
   "scripts": {
     "start-server": "pnpm --filter=./packages/procurement run start-server",
     "start-server:watch": "pnpm --filter=./packages/procurement run start-server:watch",
-    "start-mqtt-injector": "pnpm --filter=./packages/injection-server run start-server",
-    "start-mqtt-broker": "docker compose up --build mqtt",
+    "start-mqtt-injestion": "pnpm --filter=./packages/injection-server run start-server",
+    "start-mqtt-broker": "docker compose up --build mqtt --force-recreate",
     "start-machines": "pnpm --filter=./packages/mock-machines run start-machines",
     "start-react:watch": "pnpm --filter=./packages/procurement run start-react:watch",
     "build:embed": "pnpm --filter=./packages/embed run build",

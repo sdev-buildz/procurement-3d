@@ -1,7 +1,7 @@
 import type { MeshLambertMaterialParameters } from 'three'
 import type { LayoutItem } from '../../items'
 import { GlbModel } from './GlbModel'
-import { PrimitiveModel } from './PrimitiveModel'
+import { PrimitiveModel } from './models-from-primitives/primitiveModels'
 
 /** Renders the equipment item */
 export function EquipmentMeshes({

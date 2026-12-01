@@ -1,0 +1,117 @@
+import type { MeshLambertMaterialParameters } from 'three'
+import type { ItemType } from '../../../items'
+
+/**
+ * Electrical panel.
+ */
+export const PanelModel = ({
+  equipment,
+  materialProps,
+}: {
+  equipment: ItemType
+  materialProps: MeshLambertMaterialParameters
+}) => (
+  <>
+    <mesh position={[0, equipment.height / 2, 0]}>
+      <boxGeometry
+        args={[equipment.width, equipment.height, equipment.depth]}
+      />
+      <meshLambertMaterial {...materialProps} />
+    </mesh>
+    <mesh position={[0, equipment.height * 0.61, equipment.depth / 2 + 0.009]}>
+      <boxGeometry
+        args={[equipment.width * 0.72, equipment.height * 0.38, 0.02]}
+      />
+      <meshLambertMaterial color='#17232e' />
+    </mesh>
+    {[-0.14, 0, 0.14].map((offset) => (
+      <mesh
+        key={offset}
+        position={[
+          offset,
+          equipment.height * 0.62,
+          equipment.depth / 2 + 0.025,
+        ]}
+      >
+        <sphereGeometry args={[0.035, 12, 12]} />
+        <meshLambertMaterial
+          color='#b6ffab'
+          emissive='#65e88b'
+          emissiveIntensity={1.4}
+        />
+      </mesh>
+    ))}
+  </>
+)
+
+/**
+ * Electrical drive.
+ */
+export const DriveModel = ({
+  equipment,
+  materialProps,
+}: {
+  equipment: ItemType
+  materialProps: MeshLambertMaterialParameters
+}) => (
+  <>
+    <mesh position={[0, equipment.height * 0.43, 0]}>
+      <boxGeometry
+        args={[
+          equipment.width * 0.76,
+          equipment.height * 0.78,
+          equipment.depth * 0.76,
+        ]}
+      />
+      <meshLambertMaterial {...materialProps} />
+    </mesh>
+    <mesh position={[0, equipment.height * 0.27, equipment.depth * 0.39]}>
+      <boxGeometry args={[equipment.width * 0.38, 0.22, 0.025]} />
+      <meshLambertMaterial color='#15242d' />
+    </mesh>
+    <mesh position={[0.16, equipment.height * 0.28, equipment.depth * 0.41]}>
+      <sphereGeometry args={[0.035, 12, 12]} />
+      <meshLambertMaterial
+        color='#b6ffab'
+        emissive='#65e88b'
+        emissiveIntensity={1.5}
+      />
+    </mesh>
+  </>
+)
+
+/**
+ * Electrical cabinet.
+ */
+export const CabinetModel = ({
+  equipment,
+  materialProps,
+}: {
+  equipment: ItemType
+  materialProps: MeshLambertMaterialParameters
+}) => (
+  <>
+    <mesh position={[0, equipment.height / 2, 0]}>
+      <boxGeometry
+        args={[equipment.width, equipment.height, equipment.depth]}
+      />
+      <meshLambertMaterial {...materialProps} />
+    </mesh>
+    <mesh position={[0, equipment.height / 2, equipment.depth / 2 + 0.008]}>
+      <boxGeometry
+        args={[equipment.width * 0.82, equipment.height * 0.86, 0.018]}
+      />
+      <meshLambertMaterial color='#202d3b' />
+    </mesh>
+    <mesh
+      position={[
+        equipment.width * 0.31,
+        equipment.height / 2,
+        equipment.depth / 2 + 0.025,
+      ]}
+    >
+      <boxGeometry args={[0.035, 0.36, 0.025]} />
+      <meshLambertMaterial color='#aec3d1' />
+    </mesh>
+  </>
+)

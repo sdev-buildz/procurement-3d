@@ -17,8 +17,11 @@
 ./packages/db/.claude
 ./packages/db/.windsurf
 
+# AWS Emulator
+.aws/emulator
+
 **/*.env*
-!.env.example
+!.env.*.example
 
 **/generated*
 

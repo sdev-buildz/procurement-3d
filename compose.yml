@@ -140,3 +140,18 @@ services:
       HOST: 0.0.0.0
     ports:
       - '${EMBED_CLIENT_PUBLISHED_PORT:-3001}:3001'
+
+  aws-emulator:
+    build:
+      context: .
+      dockerfile: Dockerfile.aws
+    env_file:
+      - path: ./.env.aws-emulator
+        required: false
+    ports:
+      - '127.0.0.1:${AWS_EMULATOR_PUBLISHED_PORT:-9297}:${AWS_EMULATOR_PUBLISHED_PORT:-9297}'
+    volumes:
+      - './.aws/emulator:/home/emulator/.aws/emulator'
+    command: ['-p', '${AWS_EMULATOR_PUBLISHED_PORT:-9297}']
+    mem_limit: 2g
+    memswap_limit: 2g

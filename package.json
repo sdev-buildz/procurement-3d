@@ -44,7 +44,8 @@
     "prisma:migrate-dev:create-only": "pnpm --filter=@packages/db run prisma:migrate-dev:create-only",
     "prisma:migrate-dev": "pnpm --filter=@packages/db run prisma:migrate-dev",
     "prisma:migrate-prod": "pnpm --filter=@packages/db run prisma:migrate-prod",
-    "prisma:migrate-reset": "pnpm --filter=@packages/db run prisma:migrate-reset"
+    "prisma:migrate-reset": "pnpm --filter=@packages/db run prisma:migrate-reset",
+    "aws-emulator:docker": "docker compose up --build aws-emulator"
   },
   "private": true,
   "license": "ISC",
@@ -65,6 +66,7 @@
     "@typescript/native": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "@vitest/ui": "catalog:",
+    "dotenv-cli": "^11.1.0",
     "eslint": "^10.9.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-import-resolver-typescript": "^4.4.5",

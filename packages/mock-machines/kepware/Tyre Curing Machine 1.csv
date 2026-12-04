@@ -1,0 +1,5 @@
+﻿Tag Name,Address,Data Type,Respect Data Type,Client Access,Scan Rate,Scaling,Raw Low,Raw High,Scaled Low,Scaled High,Scaled Data Type,Clamp Low,Clamp High,Eng Units,Description,Negate Value
+"alarmCode","ns=2;s=alarmCode",Default,1,R/W,1000,,,,,,,,,,"",
+"cycleTimeSeconds","ns=2;s=cycleTimeSeconds",Default,1,R/W,1000,,,,,,,,,,"",
+"hydraulicOilTemperatureC","ns=2;s=hydraulicOilTemperatureC",Default,1,R/W,1000,,,,,,,,,,"",
+"mouldTopTemperatureC","ns=2;s=mouldTopTemperatureC",Default,1,R/W,1000,,,,,,,,,,"",

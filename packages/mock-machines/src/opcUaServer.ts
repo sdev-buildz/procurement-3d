@@ -329,6 +329,9 @@ export async function startMockCuringOpcUaServer({
   await server.start()
   let stopped = false
 
+  const endpointUrl = server.getEndpointUrl()
+  console.log('Mock OPC UA Server is running at:', endpointUrl)
+
   return {
     endpointUrl: server.getEndpointUrl(),
     nodeIds,

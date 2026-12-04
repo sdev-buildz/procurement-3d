@@ -1,8 +1,10 @@
 import { connect } from 'mqtt'
 import {
   AttributeIds,
+  MessageSecurityMode,
   OPCUACertificateManager,
   OPCUAClient,
+  SecurityPolicy,
   type ClientSession,
   type DataValue,
 } from 'node-opcua'
@@ -156,6 +158,8 @@ export async function startMachines(signal?: AbortSignal): Promise<void> {
   })
 
   const opcUaClient = OPCUAClient.create({
+    securityMode: MessageSecurityMode.SignAndEncrypt,
+    securityPolicy: SecurityPolicy.Basic256Sha256,
     endpointMustExist: false,
     clientCertificateManager,
   })

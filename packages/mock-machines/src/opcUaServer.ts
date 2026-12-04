@@ -280,9 +280,13 @@ export async function startMockCuringOpcUaServer({
     port,
     hostname,
     serverCertificateManager,
+    // Restrict to signed/encrypted modes to force X.509 app authentication
+    securityModes: [
+      MessageSecurityMode.Sign,
+      MessageSecurityMode.SignAndEncrypt,
+    ],
+    securityPolicies: [SecurityPolicy.Basic256Sha256],
     resourcePath: '/UA/CuringMachine',
-    securityModes: [MessageSecurityMode.None],
-    securityPolicies: [SecurityPolicy.None],
     allowAnonymous: true,
   })
 

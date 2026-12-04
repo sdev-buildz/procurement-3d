@@ -62,6 +62,19 @@ For higher inference speeds, faster token generation, and larger context windows
 - **Windsurf Tab 2**: Context-aware inline autocompletions (ghost previews) based on recent changes.
 - **Gemini 4 Hydrogen**: Analyzing and summarizing web pages during web searches.
 
+## IIoT Pipeline Architecture:
+
+![3d-editor-micro-app-embedded-inside-host](./assets/arch-diag-png.png)
+
+1. **Kepware Edge** collects timestamped **PLC tags** from **OPC UA** servers (authenticated via X.509 certificates with message encryption) and publishes telemetry over **MQTTS** (secured with **mTLS**) to a Mosquitto broker.
+   - **QoS & retention:** MQTTS uses QoS 1 (relying on source timestamps for ordering and deduplication), with retained messages reserved for latest-state topics rather than raw time-series streams.
+   - **Edge analytics:** Kepware Edge runs lightweight edge analytics before publishing.
+   - **Payload optimization:** A pre-publish edge/bridge step can convert JSON payloads into Protobuf or Sparkplug B before MQTTS publish to reduce payload size.
+   - **High-frequency batching:** High-frequency data (such as 12 kHz vibration sensors) is batched with sample metadata at the edge/IoT gateway before publishing.
+2. A **Go ingestion service** subscribes to the MQTTS broker and writes time-series data to PostgreSQL with **TimescaleDB**, indexed by machine ID, metric name, and timestamp.
+3. A **Node.js API** streams updates (via PostgreSQL LISTEN/NOTIFY or CDC) and pushes near-real-time updates to React clients over WebSockets.
+4. The **React UI** renders the Digital Twin with near-real-time views for **cycle-time variation**, **alerts and root cause**, **OEE**, **historical replay**, and **machine health**.
+
 ## Follow the below steps to run the app locally
 
 ## 🖥️ System Requirements & Prerequisites

@@ -9,7 +9,8 @@
     }
   },
   "scripts": {
-    "start-machines": "pnpm exec tsx --env-file-if-exists=.env ./src/start-machines.ts"
+    "start-machines": "pnpm exec tsx --env-file-if-exists=.env ./src/start-machines.ts",
+    "start-opcua-server": "pnpm exec tsx --env-file-if-exists=.env ./src/startMockOpcua.ts"
   },
   "keywords": [],
   "author": "",

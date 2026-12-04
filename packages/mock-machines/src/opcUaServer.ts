@@ -1,10 +1,12 @@
 import {
   DataType,
   MessageSecurityMode,
+  OPCUACertificateManager,
   OPCUAServer,
   SecurityPolicy,
   Variant,
 } from 'node-opcua'
+import path from 'node:path'
 
 /** Values exposed by the simulated curing PLC. */
 export type CuringPlcSnapshot = {
@@ -268,9 +270,16 @@ export async function startMockCuringOpcUaServer({
   hostname = 'localhost',
   intervalMs = 1500,
 }: MockCuringOpcUaServerOptions = {}): Promise<MockCuringOpcUaServer> {
+  const serverCertificateManager = new OPCUACertificateManager({
+    rootFolder: path.join(import.meta.dirname, 'pki/server'),
+    // Set to false in production so only explicitly trusted client certs can connect
+    automaticallyAcceptUnknownCertificate: false,
+  })
+
   const server = new OPCUAServer({
     port,
     hostname,
+    serverCertificateManager,
     resourcePath: '/UA/CuringMachine',
     securityModes: [MessageSecurityMode.None],
     securityPolicies: [SecurityPolicy.None],

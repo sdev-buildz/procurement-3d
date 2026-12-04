@@ -1,10 +1,12 @@
 import { connect } from 'mqtt'
 import {
   AttributeIds,
+  OPCUACertificateManager,
   OPCUAClient,
   type ClientSession,
   type DataValue,
 } from 'node-opcua'
+import path from 'node:path'
 import { processCuringSnapshot } from './curing-analytics'
 import { waitForMqttConnection } from './mqtt-connection'
 import {
@@ -147,7 +149,16 @@ export async function startMachines(signal?: AbortSignal): Promise<void> {
     hostname: process.env['OPCUA_HOSTNAME'] ?? 'localhost',
     intervalMs,
   })
-  const opcUaClient = OPCUAClient.create({ endpointMustExist: false })
+
+  const clientCertificateManager = new OPCUACertificateManager({
+    rootFolder: path.join(import.meta.dirname, 'pki/client'),
+    automaticallyAcceptUnknownCertificate: false,
+  })
+
+  const opcUaClient = OPCUAClient.create({
+    endpointMustExist: false,
+    clientCertificateManager,
+  })
   let opcUaConnected = false
   let session: ClientSession | undefined
   const mqttClient = connect(process.env.MQTT_URL ?? 'mqtt://localhost:1883')

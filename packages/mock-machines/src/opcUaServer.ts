@@ -327,6 +327,7 @@ export async function startMockCuringOpcUaServer({
   }
 
   await server.start()
+  snapshotView.startTimer(intervalMs)
   let stopped = false
 
   const endpointUrl = server.getEndpointUrl()

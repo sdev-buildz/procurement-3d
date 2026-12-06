@@ -8,6 +8,7 @@ import {
   type ClientSession,
   type DataValue,
 } from 'node-opcua'
+import fs from 'node:fs'
 import path from 'node:path'
 import { processCuringSnapshot } from './curing-analytics'
 import { waitForMqttConnection } from './mqtt-connection'
@@ -165,7 +166,19 @@ export async function startMachines(signal?: AbortSignal): Promise<void> {
   })
   let opcUaConnected = false
   let session: ClientSession | undefined
-  const mqttClient = connect(process.env.MQTT_URL ?? 'mqtt://localhost:1883')
+  const mqttClient = connect({
+    protocol: 'mqtts',
+    host: process.env.MQTT_HOST ?? '127.0.0.1',
+    port: Number(process.env.MQTT_PORT ?? 8883),
+    ca: [
+      fs.readFileSync(
+        path.join(process.cwd(), '../injection-server/cert/ca.crt')
+      ),
+    ],
+    cert: fs.readFileSync(path.join(process.cwd(), './cert/client.crt')),
+    key: fs.readFileSync(path.join(process.cwd(), './cert/client.key')),
+    rejectUnauthorized: true,
+  })
   mqttClient.on('error', (error) => console.error('MQTT client error:', error))
 
   try {

@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "go server which listens to mqtt events.",
   "scripts": {
-    "start-server": "go run ./cmd/server"
+    "start-server": "go run ./cmd/server",
+    "start-mqtt-broker": "docker compose up --build mqtt --force-recreate"
   },
   "keywords": [],
   "author": "",

@@ -2,7 +2,8 @@ services:
   mqtt:
     image: eclipse-mosquitto:2
     ports:
-      - '${MQTT_PUBLISHED_PORT:-1883}:1883'
+      - '${MQTT_PUBLISHED_PORT:-8883}:8883'
     volumes:
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./cert:/mosquitto/config/cert:ro
     command: ['mosquitto', '-c', '/mosquitto/config/mosquitto.conf']

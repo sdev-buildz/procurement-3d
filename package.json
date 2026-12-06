@@ -7,7 +7,7 @@
     "start-server": "pnpm --filter=./packages/procurement run start-server",
     "start-server:watch": "pnpm --filter=./packages/procurement run start-server:watch",
     "start-mqtt-injestion": "pnpm --filter=./packages/injection-server run start-server",
-    "start-mqtt-broker": "docker compose up --build mqtt --force-recreate",
+    "start-mqtt-broker": "pnpm --filter=./packages/injection-server run start-mqtt-broker",
     "start-machines": "pnpm --filter=./packages/mock-machines run start-machines",
     "start-opcua-server": "pnpm --filter=./packages/mock-machines run start-opcua-server",
     "start-react:watch": "pnpm --filter=./packages/procurement run start-react:watch",

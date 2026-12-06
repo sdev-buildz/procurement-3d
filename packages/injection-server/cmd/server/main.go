@@ -7,6 +7,8 @@ package main
 
 import (
 	"context"
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -32,7 +34,7 @@ func main() {
 		"DATABASE_URL",
 		"postgresql://postgres:postgres@localhost:5434/fs-template",
 	)
-	mqttURL := envOrDefault("MQTT_URL", "tcp://localhost:1883")
+	mqttURL := envOrDefault("MQTT_URL", "ssl://127.0.0.1:8883")
 
 	pool, err := pgxpool.New(ctx, databaseURL)
 	if err != nil {
@@ -48,6 +50,15 @@ func main() {
 		AddBroker(mqttURL).
 		SetClientID("injection-server-" + strconv.Itoa(os.Getpid())).
 		SetAutoReconnect(true)
+	tlsConfig, err := mqttTLSConfig(
+		envOrDefault("MQTT_CA_CERT", "./cert/ca.crt"),
+		envOrDefault("MQTT_CLIENT_CERT", "./cert/client.crt"),
+		envOrDefault("MQTT_CLIENT_KEY", "./cert/client.key"),
+	)
+	if err != nil {
+		log.Fatalf("configure MQTT TLS: %v", err)
+	}
+	options.SetTLSConfig(tlsConfig)
 	options.SetOnConnectHandler(func(client mqtt.Client) {
 		// Subscribe when connected because the broker connection can be established or restored.
 		token := client.Subscribe(telemetryTopic, 1, func(_ mqtt.Client, message mqtt.Message) {
@@ -84,6 +95,34 @@ func envOrDefault(name, fallback string) string {
 		return value
 	}
 	return fallback
+}
+
+func mqttTLSConfig(caCertPath, clientCertPath, clientKeyPath string) (*tls.Config, error) {
+	caCert, err := os.ReadFile(caCertPath)
+	if err != nil {
+		return nil, fmt.Errorf("read CA certificate %q: %w", caCertPath, err)
+	}
+
+	caPool := x509.NewCertPool()
+	if !caPool.AppendCertsFromPEM(caCert) {
+		return nil, fmt.Errorf("parse CA certificate %q", caCertPath)
+	}
+
+	clientCert, err := tls.LoadX509KeyPair(clientCertPath, clientKeyPath)
+	if err != nil {
+		return nil, fmt.Errorf(
+			"load MQTT client certificate %q and key %q: %w",
+			clientCertPath,
+			clientKeyPath,
+			err,
+		)
+	}
+
+	return &tls.Config{
+		RootCAs:      caPool,
+		Certificates: []tls.Certificate{clientCert},
+		MinVersion:   tls.VersionTLS12,
+	}, nil
 }
 
 // insertTelemetry decodes an MQTT payload and inserts it into PostgreSQL.

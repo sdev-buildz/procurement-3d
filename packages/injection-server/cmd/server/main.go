@@ -62,6 +62,7 @@ func main() {
 	options.SetOnConnectHandler(func(client mqtt.Client) {
 		// Subscribe when connected because the broker connection can be established or restored.
 		token := client.Subscribe(telemetryTopic, 1, func(_ mqtt.Client, message mqtt.Message) {
+			log.Printf("received MQTT telemetry: %v", string(message.Payload()))
 			if err := insertTelemetry(ctx, pool, message.Payload()); err != nil {
 				log.Printf("store MQTT telemetry: %v", err)
 			}

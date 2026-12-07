@@ -241,7 +241,10 @@ const newSnapshotView = () => {
   let stopped = false
 
   return {
-    getSnapshot: () => snapshot,
+    getSnapshot: () => {
+      console.log('getSnapshot called, returning snapshot:', snapshot)
+      return snapshot
+    },
     startTimer: (intervalMs = 1000) => {
       timer = setInterval(() => {
         tick += 1
@@ -322,6 +325,7 @@ export async function startMockCuringOpcUaServer({
   const snapshotView = newSnapshotView()
   const nodeIds = {} as Record<CuringPlcTag, string>
   for (const tag of tagDefinitions) {
+    console.log('nodeId =', `ns=${namespace.index};s=${tag.name}`)
     const node = namespace.addVariable({
       componentOf: groups[tag.group],
       nodeId: `ns=${namespace.index};s=${tag.name}`,

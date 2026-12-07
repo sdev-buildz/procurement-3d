@@ -6,6 +6,11 @@ interface MqttConnectionClient {
   off(event: 'error', listener: (error: Error) => void): this
 }
 
+export function getMqttUrl(environment: NodeJS.ProcessEnv = process.env): string {
+  const mqttUrl = environment['MQTT_URL']?.trim()
+  return mqttUrl || 'mqtts://broker.emqx.io:8883'
+}
+
 /**
  * Waits for the MQTT client to connect before resolving.
  */

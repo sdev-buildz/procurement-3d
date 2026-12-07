@@ -12,6 +12,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"net/url"
 	"os"
 	"os/signal"
 	"strconv"
@@ -35,6 +36,10 @@ func main() {
 		"postgresql://postgres:postgres@localhost:5434/fs-template",
 	)
 	mqttURL := envOrDefault("MQTT_URL", "ssl://127.0.0.1:8883")
+	mqttURL, err := normalizeMQTTURL(mqttURL)
+	if err != nil {
+		log.Fatalf("configure MQTT URL: %v", err)
+	}
 
 	pool, err := pgxpool.New(ctx, databaseURL)
 	if err != nil {
@@ -98,30 +103,57 @@ func envOrDefault(name, fallback string) string {
 	return fallback
 }
 
+func normalizeMQTTURL(rawURL string) (string, error) {
+	parsedURL, err := url.Parse(rawURL)
+	if err != nil {
+		return "", fmt.Errorf("parse MQTT URL %q: %w", rawURL, err)
+	}
+	if parsedURL.Scheme == "mqtts" {
+		parsedURL.Scheme = "ssl"
+	}
+	return parsedURL.String(), nil
+}
+
 func mqttTLSConfig(caCertPath, clientCertPath, clientKeyPath string) (*tls.Config, error) {
-	caCert, err := os.ReadFile(caCertPath)
+	caPool, err := x509.SystemCertPool()
 	if err != nil {
-		return nil, fmt.Errorf("read CA certificate %q: %w", caCertPath, err)
+		return nil, fmt.Errorf("load system CA certificates: %w", err)
+	}
+	if caPool == nil {
+		caPool = x509.NewCertPool()
 	}
 
-	caPool := x509.NewCertPool()
-	if !caPool.AppendCertsFromPEM(caCert) {
-		return nil, fmt.Errorf("parse CA certificate %q", caCertPath)
+	if caCertPath != "" {
+		caCert, err := os.ReadFile(caCertPath)
+		if err != nil {
+			return nil, fmt.Errorf("read CA certificate %q: %w", caCertPath, err)
+		}
+		if !caPool.AppendCertsFromPEM(caCert) {
+			return nil, fmt.Errorf("parse CA certificate %q", caCertPath)
+		}
 	}
 
-	clientCert, err := tls.LoadX509KeyPair(clientCertPath, clientKeyPath)
-	if err != nil {
-		return nil, fmt.Errorf(
-			"load MQTT client certificate %q and key %q: %w",
-			clientCertPath,
-			clientKeyPath,
-			err,
-		)
+	if (clientCertPath == "") != (clientKeyPath == "") {
+		return nil, fmt.Errorf("MQTT client certificate and key must be configured together")
+	}
+
+	var clientCerts []tls.Certificate
+	if clientCertPath != "" {
+		clientCert, err := tls.LoadX509KeyPair(clientCertPath, clientKeyPath)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"load MQTT client certificate %q and key %q: %w",
+				clientCertPath,
+				clientKeyPath,
+				err,
+			)
+		}
+		clientCerts = []tls.Certificate{clientCert}
 	}
 
 	return &tls.Config{
 		RootCAs:      caPool,
-		Certificates: []tls.Certificate{clientCert},
+		Certificates: clientCerts,
 		MinVersion:   tls.VersionTLS12,
 	}, nil
 }

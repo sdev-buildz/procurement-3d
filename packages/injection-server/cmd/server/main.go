@@ -131,9 +131,14 @@ func insertTelemetry(ctx context.Context, pool *pgxpool.Pool, payload []byte) er
 	if err := json.Unmarshal(payload, &telemetry); err != nil {
 		return fmt.Errorf("decode telemetry payload: %w", err)
 	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(payload, &fields); err != nil {
+		return fmt.Errorf("decode telemetry fields: %w", err)
+	}
 	if telemetry.MachineID == "" || telemetry.Timestamp.IsZero() {
 		return fmt.Errorf("telemetry must include machineId and timestamp")
 	}
+	deriveMissingAnalytics(&telemetry, fields)
 
 	writeCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()

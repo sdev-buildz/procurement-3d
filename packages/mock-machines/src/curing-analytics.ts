@@ -9,6 +9,9 @@ function clamp(value: number, minimum: number, maximum: number): number {
 
 /**
  * Converts PLC and sensor readings into the telemetry shape consumed downstream.
+ * @param snapshot - Raw PLC and sensor readings for one curing cycle.
+ * @param machineId - Identifier assigned to the curing machine.
+ * @returns Telemetry enriched with derived analytics and connection status.
  */
 export function processCuringSnapshot(
   snapshot: CuringPlcSnapshot,

@@ -10,7 +10,7 @@ import {
 } from 'node-opcua'
 import path from 'node:path'
 import { processCuringSnapshot } from './curing-analytics'
-import { getMqttUrl, waitForMqttConnection } from './mqtt-connection'
+import { waitForMqttConnection } from './mqtt-connection'
 import {
   startMockCuringOpcUaServer,
   type CuringPlcSnapshot,
@@ -165,7 +165,13 @@ export async function startMachines(signal?: AbortSignal): Promise<void> {
   })
   let opcUaConnected = false
   let session: ClientSession | undefined
-  const mqttClient = connect(getMqttUrl())
+  const mqttClient = connect({
+    protocol: 'mqtts',
+    port: 8883,
+    host: 'broker.freemqtt.com',
+    username: 'freemqtt',
+    password: 'public',
+  })
   mqttClient.on('error', (error) => console.error('MQTT client error:', error))
 
   try {

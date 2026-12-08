@@ -35,7 +35,8 @@ func main() {
 		"DATABASE_URL",
 		"postgresql://postgres:postgres@localhost:5434/fs-template",
 	)
-	mqttURL := envOrDefault("MQTT_URL", "ssl://127.0.0.1:8883")
+	// mqttURL := envOrDefault("MQTT_URL", "ssl://127.0.0.1:8883")
+	mqttURL := "ssl://broker.freemqtt.com:8883"
 	mqttURL, err := normalizeMQTTURL(mqttURL)
 	if err != nil {
 		log.Fatalf("configure MQTT URL: %v", err)
@@ -54,7 +55,7 @@ func main() {
 	options := mqtt.NewClientOptions().
 		AddBroker(mqttURL).
 		SetClientID("injection-server-" + strconv.Itoa(os.Getpid())).
-		SetAutoReconnect(true)
+		SetAutoReconnect(true).SetUsername("freemqtt").SetPassword("public")
 	tlsConfig, err := mqttTLSConfig(
 		envOrDefault("MQTT_CA_CERT", "./cert/ca.crt"),
 		envOrDefault("MQTT_CLIENT_CERT", "./cert/client.crt"),
